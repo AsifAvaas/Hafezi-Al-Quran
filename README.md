@@ -1,4 +1,4 @@
-# hafezi_al_quran - Distraction-Free Quran App
+# Hafezi Al Quran - Distraction-Free Quran App
 
 A clean, minimalist, offline-first Quran application built with Flutter. Designed to replicate the exact 15-line Madinah Mushaf layout using scalable text, eliminating the need for large high-definition image bundles.
 
