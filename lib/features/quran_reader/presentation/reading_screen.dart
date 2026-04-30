@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../index/providers/metadata_provider.dart';
+import '../providers/last_read_provider.dart';
+import '../providers/bookmark_provider.dart'; // Added the new provider
 
 class ReadingScreen extends ConsumerStatefulWidget {
   final int initialPage;
@@ -15,9 +17,6 @@ class ReadingScreen extends ConsumerStatefulWidget {
 
 class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   late final ScrollController _scrollController;
-
-  // Notifier to hold the current page (1-611) so we can update the
-  // top bar and slider without rebuilding the heavy image list.
   late final ValueNotifier<int> _currentPageNotifier;
 
   bool _isBarVisible = true;
@@ -30,23 +29,18 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   @override
   void initState() {
     super.initState();
-    // initialPage is 0-indexed (from arrays). Physical page is initialPage + 1.
     _currentPageNotifier = ValueNotifier<int>(widget.initialPage + 1);
     _scrollController = ScrollController()..addListener(_onScroll);
 
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark);
   }
 
-  // ---------------------------------------------------------------------------
-  // Scroll Listener
-  // ---------------------------------------------------------------------------
   void _onScroll() {
     if (!_scrollController.hasClients) return;
 
     final offset = _scrollController.offset;
     final delta = offset - _prevScrollOffset;
 
-    // 1. Hide/Show Top Bar logic
     if (delta > 8 && _isBarVisible) {
       setState(() => _isBarVisible = false);
     } else if (delta < -8 && !_isBarVisible) {
@@ -54,7 +48,6 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     }
     _prevScrollOffset = offset;
 
-    // 2. Calculate current page and update the notifier
     final screenWidth = MediaQuery.of(context).size.width;
     final itemHeight = screenWidth * _pageAspectRatio;
 
@@ -63,6 +56,13 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
 
     if (_currentPageNotifier.value != newPage) {
       _currentPageNotifier.value = newPage;
+
+      ref
+          .read(lastReadProvider.notifier)
+          .saveLastRead(
+            newPage,
+            _getCurrentSurahName(newPage, ref.read(surahMetadataProvider)),
+          );
     }
   }
 
@@ -73,9 +73,6 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     super.dispose();
   }
 
-  // ---------------------------------------------------------------------------
-  // Surah Name Calculation Logic
-  // ---------------------------------------------------------------------------
   String _getCurrentSurahName(
     int currentPage,
     AsyncValue<List<dynamic>> surahData,
@@ -83,28 +80,143 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     return surahData.maybeWhen(
       data: (surahs) {
         String currentName = '';
-        // Loop through the Surahs. Because they are in order, the last one
-        // we find with a startPage <= currentPage is the correct one.
         for (var surah in surahs) {
           if (surah.startPage <= currentPage) {
             currentName = surah.name;
           } else {
-            break; // We've gone past the current page, stop looking
+            break;
           }
         }
         return currentName.isEmpty ? 'Hafezi Quran' : currentName;
       },
-      orElse: () => 'Hafezi Quran', // Fallback if data is loading/error
+      orElse: () => 'Hafezi Quran',
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Actions
-  // ---------------------------------------------------------------------------
   void _jumpToPage(int pageNumber) {
     final itemHeight = MediaQuery.of(context).size.width * _pageAspectRatio;
-    // jumpTo takes an exact pixel offset. (pageNumber - 1) gets the 0-based index.
     _scrollController.jumpTo((pageNumber - 1) * itemHeight);
+  }
+
+  // --- NEW: Helper method to format the date beautifully (e.g., Apr 30, 2026) ---
+  String _getFormattedDate() {
+    final now = DateTime.now();
+    final months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    return '${months[now.month - 1]} ${now.day}, ${now.year}';
+  }
+
+  // --- NEW: The Bookmark Dialog Modal ---
+  void _showBookmarkDialog() {
+    final TextEditingController nameController = TextEditingController();
+    final int currentPage = _currentPageNotifier.value;
+    final String currentSurah = _getCurrentSurahName(
+      currentPage,
+      ref.read(surahMetadataProvider),
+    );
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: const Color(0xFFFAF8F5),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: const Text(
+            'Add Bookmark',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize
+                .min, // Prevents modal from taking up the whole screen
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Shows the user the auto-calculated info being saved
+              Text(
+                'Surah: $currentSurah • Page $currentPage',
+                style: const TextStyle(
+                  color: Colors.black54,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: nameController,
+                autofocus: true,
+                textCapitalization: TextCapitalization.words,
+                decoration: const InputDecoration(
+                  hintText: 'Enter bookmark name (e.g., Daily Goal)',
+                  hintStyle: TextStyle(color: Colors.black38, fontSize: 14),
+                  focusedBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: Color(0xFF8B6914)),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text(
+                'Cancel',
+                style: TextStyle(color: Colors.black54),
+              ),
+            ),
+            TextButton(
+              onPressed: () {
+                final name = nameController.text.trim();
+                if (name.isNotEmpty) {
+                  // 1. Construct the Bookmark object
+                  final newBookmark = Bookmark(
+                    id: DateTime.now().millisecondsSinceEpoch
+                        .toString(), // Unique timestamp ID
+                    name: name,
+                    surahName: currentSurah,
+                    page: currentPage,
+                    date: _getFormattedDate(),
+                  );
+
+                  // 2. Send it to Riverpod to be saved
+                  ref.read(bookmarkProvider.notifier).addBookmark(newBookmark);
+
+                  // 3. Close the modal and show a success message
+                  Navigator.pop(context);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Saved "$name" to bookmarks!'),
+                      backgroundColor: const Color(0xFF8B6914),
+                      duration: const Duration(seconds: 2),
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                }
+              },
+              child: const Text(
+                'Save',
+                style: TextStyle(
+                  color: Color(0xFF8B6914),
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   void _showSearchDialog() {
@@ -126,10 +238,10 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
             controller: searchController,
             keyboardType: TextInputType.number,
             autofocus: true,
-            decoration: InputDecoration(
-              hintText: 'Enter page (1-$_totalPages)',
-              hintStyle: const TextStyle(color: Colors.black38),
-              focusedBorder: const UnderlineInputBorder(
+            decoration: const InputDecoration(
+              hintText: 'Enter page (1-611)',
+              hintStyle: TextStyle(color: Colors.black38),
+              focusedBorder: UnderlineInputBorder(
                 borderSide: BorderSide(color: Color(0xFF8B6914)),
               ),
             ),
@@ -146,12 +258,11 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
               onPressed: () {
                 int? page = int.tryParse(searchController.text);
                 if (page != null) {
-                  // Catch out-of-bounds numbers
                   if (page < 1) page = 1;
                   if (page > _totalPages) page = _totalPages;
 
                   Navigator.pop(context);
-                  _jumpToPage(page - 1);
+                  _jumpToPage(page);
                 }
               },
               child: const Text(
@@ -168,9 +279,6 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Build
-  // ---------------------------------------------------------------------------
   @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
@@ -178,7 +286,6 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     final statusBarHeight = mq.padding.top;
     final itemHeight = screenWidth * _pageAspectRatio;
 
-    // Read the Surah metadata from Riverpod so we can calculate the name
     final surahData = ref.watch(surahMetadataProvider);
 
     if (!_didInitialScroll) {
@@ -194,7 +301,6 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
       backgroundColor: const Color(0xFFFAF8F5),
       body: Stack(
         children: [
-          // ── Continuous Page List ──────────────────────────────────────────
           ListView.builder(
             controller: _scrollController,
             padding: EdgeInsets.zero,
@@ -212,16 +318,14 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
             },
           ),
 
-          // ── Custom Vertical Fast-Scroll Slider ───────────────────────────
           Positioned(
             right: 4,
-            top: 120, // Starts below the Top Bar
-            bottom: 40, // Ends slightly above the bottom
-            width: 40, // Width of the touch target
+            top: 120,
+            bottom: 40,
+            width: 40,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 return GestureDetector(
-                  // When the user drags the slider, calculate percentage and jump
                   onVerticalDragUpdate: (details) {
                     double dy = details.localPosition.dy;
                     double percentage = (dy / constraints.maxHeight).clamp(
@@ -235,7 +339,6 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                   child: ValueListenableBuilder<int>(
                     valueListenable: _currentPageNotifier,
                     builder: (context, currentPage, child) {
-                      // Calculate where the thumb should be vertically
                       double percentage = (currentPage - 1) / (_totalPages - 1);
                       double thumbHeight = 36;
                       double thumbY =
@@ -243,10 +346,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
 
                       return Stack(
                         children: [
-                          // Invisible hit-box for the track
                           Container(color: Colors.transparent),
-
-                          // The Golden Thumb with Page Number
                           Positioned(
                             top: thumbY,
                             right: 0,
@@ -266,7 +366,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                               ),
                               alignment: Alignment.center,
                               child: Text(
-                                '${currentPage + 1}',
+                                '$currentPage',
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 12,
@@ -284,7 +384,6 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
             ),
           ),
 
-          // ── Animated Top Bar ─────────────────────────────────────────────
           Positioned(
             top: 0,
             left: 0,
@@ -300,11 +399,9 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                     statusBarHeight: statusBarHeight,
                     surahName: _getCurrentSurahName(page, surahData),
                     onBack: () => Navigator.of(context).pop(),
-                    onBookmark: () {
-                      // TODO: Implement bookmark
-                    },
-                    onSearch:
-                        _showSearchDialog, // Connects to the dialog function
+                    onBookmark:
+                        _showBookmarkDialog, // --- NEW: Connected the modal! ---
+                    onSearch: _showSearchDialog,
                   );
                 },
               ),
@@ -315,10 +412,6 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     );
   }
 }
-
-// =============================================================================
-// Top bar widget
-// =============================================================================
 
 class _TopBar extends StatelessWidget {
   final double statusBarHeight;
@@ -358,8 +451,6 @@ class _TopBar extends StatelessWidget {
                   semanticLabel: 'Back',
                   onTap: onBack,
                 ),
-
-                // Centered Surah Name
                 Expanded(
                   child: Text(
                     surahName,
@@ -371,21 +462,17 @@ class _TopBar extends StatelessWidget {
                     ),
                   ),
                 ),
-
                 _TopBarButton(
                   icon: Icons.bookmark_border_rounded,
                   semanticLabel: 'Bookmark',
                   onTap: onBookmark,
                 ),
-
                 const SizedBox(width: 2),
-
                 _TopBarButton(
                   icon: Icons.search_rounded,
                   semanticLabel: 'Search',
                   onTap: onSearch,
                 ),
-
                 const SizedBox(width: 6),
               ],
             ),
@@ -395,10 +482,6 @@ class _TopBar extends StatelessWidget {
     );
   }
 }
-
-// =============================================================================
-// Reusable icon button
-// =============================================================================
 
 class _TopBarButton extends StatelessWidget {
   final IconData icon;
@@ -426,11 +509,7 @@ class _TopBarButton extends StatelessWidget {
           child: SizedBox(
             width: 48,
             height: 48,
-            child: Icon(
-              icon,
-              size: 22,
-              color: const Color(0xFF8B6914), // warm gold
-            ),
+            child: Icon(icon, size: 22, color: const Color(0xFF8B6914)),
           ),
         ),
       ),
