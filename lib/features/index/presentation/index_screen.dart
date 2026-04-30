@@ -8,18 +8,19 @@ class IndexScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Watch the metadata provider to get our 114 Surahs
+    // Watch BOTH providers now
     final surahData = ref.watch(surahMetadataProvider);
+    final paraData = ref.watch(paraMetadataProvider);
 
     return DefaultTabController(
-      length: 2, // Two tabs: Surah and Juz
+      length: 2,
       child: Scaffold(
         backgroundColor: const Color(0xFFFAF8F5),
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
           title: const Text(
-            'Mushaf Minimal',
+            'Hafezi Al-Quran',
             style: TextStyle(
               color: Colors.black87,
               fontWeight: FontWeight.w600,
@@ -33,7 +34,7 @@ class IndexScreen extends ConsumerWidget {
             unselectedLabelColor: Colors.black38,
             tabs: [
               Tab(text: 'SURAH'),
-              Tab(text: 'JUZ'),
+              Tab(text: 'PARA'),
             ],
           ),
         ),
@@ -44,12 +45,12 @@ class IndexScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(20.0),
               child: GestureDetector(
                 onTap: () {
-                  // For V1, this jumps to Page 2 (Al-Baqarah) as a placeholder.
-                  // We will make this dynamic with SharedPreferences later.
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const ReadingScreen(initialPage: 1),
+                      builder: (context) => const ReadingScreen(
+                        initialPage: 1,
+                      ), // Index 1 is Page 2
                     ),
                   );
                 },
@@ -112,7 +113,7 @@ class IndexScreen extends ConsumerWidget {
             Expanded(
               child: TabBarView(
                 children: [
-                  // TAB 1: Real Surah List from Provider
+                  // TAB 1: SURAH LIST (Unchanged)
                   surahData.when(
                     loading: () => const Center(
                       child: CircularProgressIndicator(color: Colors.black87),
@@ -126,8 +127,6 @@ class IndexScreen extends ConsumerWidget {
                             const Divider(color: Colors.black12, height: 1),
                         itemBuilder: (context, index) {
                           final surah = surahs[index];
-
-                          // Capitalize the first letter of Makkah/Madinah
                           final type =
                               surah.type[0].toUpperCase() +
                               surah.type.substring(1);
@@ -167,17 +166,13 @@ class IndexScreen extends ConsumerWidget {
                             trailing: Text(
                               surah.arabic,
                               style: const TextStyle(
-                                fontFamily:
-                                    'Uthmani', // Madinah font for the Arabic name
+                                fontFamily: 'Uthmani',
                                 fontSize: 24,
                                 color: Colors.black87,
                               ),
                             ),
                             onTap: () {
-                              // Arrays in programming are 0-indexed.
-                              // So Page 1 in the book is index 0 in our JSON array.
                               final pageIndex = surah.startPage - 1;
-
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
@@ -192,23 +187,70 @@ class IndexScreen extends ConsumerWidget {
                     },
                   ),
 
-                  // TAB 2: Juz List (Dummy UI for now)
-                  ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    itemCount: 30,
-                    itemBuilder: (context, index) {
-                      return ListTile(
-                        title: Text(
-                          'Juz ${index + 1}',
-                          style: const TextStyle(fontWeight: FontWeight.w500),
-                        ),
-                        trailing: const Icon(
-                          Icons.arrow_forward_ios,
-                          size: 14,
-                          color: Colors.black38,
-                        ),
-                        onTap: () {
-                          // Placeholder tap interaction
+                  // TAB 2: PARA LIST (Now connected to JSON)
+                  paraData.when(
+                    loading: () => const Center(
+                      child: CircularProgressIndicator(color: Colors.black87),
+                    ),
+                    error: (err, stack) => Center(child: Text('Error: $err')),
+                    data: (paras) {
+                      return ListView.separated(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        itemCount: paras.length,
+                        separatorBuilder: (context, index) =>
+                            const Divider(color: Colors.black12, height: 1),
+                        itemBuilder: (context, index) {
+                          final para = paras[index];
+
+                          return ListTile(
+                            contentPadding: const EdgeInsets.symmetric(
+                              vertical: 8.0,
+                            ),
+                            leading: Container(
+                              width: 40,
+                              height: 40,
+                              alignment: Alignment.center,
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.black12,
+                              ),
+                              child: Text(
+                                '${para['id']}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            title: Text(
+                              'Para ${para['id']}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            subtitle: Text(
+                              para['name'], // Shows the phonetics of the Para name
+                              style: const TextStyle(
+                                color: Colors.black54,
+                                fontSize: 12,
+                              ),
+                            ),
+                            trailing: const Icon(
+                              Icons.arrow_forward_ios,
+                              size: 14,
+                              color: Colors.black38,
+                            ),
+                            onTap: () {
+                              // Exactly the same logic! JSON physical page minus 1.
+                              final pageIndex = para['start_page'] - 1;
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      ReadingScreen(initialPage: pageIndex),
+                                ),
+                              );
+                            },
+                          );
                         },
                       );
                     },

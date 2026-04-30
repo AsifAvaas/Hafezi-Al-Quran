@@ -41,3 +41,13 @@ final surahMetadataProvider = FutureProvider<List<Surah>>((ref) async {
   final List<dynamic> data = json.decode(response);
   return data.map((item) => Surah.fromJson(item)).toList();
 });
+
+final paraMetadataProvider = FutureProvider<List<Map<String, dynamic>>>((
+  ref,
+) async {
+  final String response = await rootBundle.loadString(
+    'assets/data/para_metadata.json',
+  );
+  final data = await json.decode(response);
+  return List<Map<String, dynamic>>.from(data);
+});
