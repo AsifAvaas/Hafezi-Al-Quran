@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../quran_reader/presentation/reading_screen.dart';
+import '../providers/metadata_provider.dart';
 
-class IndexScreen extends StatelessWidget {
+class IndexScreen extends ConsumerWidget {
   const IndexScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Watch the metadata provider to get our 114 Surahs
+    final surahData = ref.watch(surahMetadataProvider);
+
     return DefaultTabController(
       length: 2, // Two tabs: Surah and Juz
       child: Scaffold(
@@ -14,7 +19,7 @@ class IndexScreen extends StatelessWidget {
           backgroundColor: Colors.transparent,
           elevation: 0,
           title: const Text(
-            'Hafezi Al Quran',
+            'Mushaf Minimal',
             style: TextStyle(
               color: Colors.black87,
               fontWeight: FontWeight.w600,
@@ -28,7 +33,7 @@ class IndexScreen extends StatelessWidget {
             unselectedLabelColor: Colors.black38,
             tabs: [
               Tab(text: 'SURAH'),
-              Tab(text: 'Para'),
+              Tab(text: 'JUZ'),
             ],
           ),
         ),
@@ -39,11 +44,12 @@ class IndexScreen extends StatelessWidget {
               padding: const EdgeInsets.all(20.0),
               child: GestureDetector(
                 onTap: () {
-                  // Navigate to the Reading Screen
+                  // For V1, this jumps to Page 2 (Al-Baqarah) as a placeholder.
+                  // We will make this dynamic with SharedPreferences later.
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const ReadingScreen(),
+                      builder: (context) => const ReadingScreen(initialPage: 1),
                     ),
                   );
                 },
@@ -102,59 +108,84 @@ class IndexScreen extends StatelessWidget {
               ),
             ),
 
-            // Tab Bar Views (Lists)
+            // Tab Bar Views (The Lists)
             Expanded(
               child: TabBarView(
                 children: [
-                  // TAB 1: Surah List (Dummy UI for now)
-                  ListView.separated(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    itemCount: 10, // Mocking first 10
-                    separatorBuilder: (context, index) =>
-                        const Divider(color: Colors.black12, height: 1),
-                    itemBuilder: (context, index) {
-                      return ListTile(
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 8.0,
-                        ),
-                        leading: Container(
-                          width: 40,
-                          height: 40,
-                          alignment: Alignment.center,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.black12,
-                          ),
-                          child: Text(
-                            '${index + 1}',
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                        ),
-                        title: Text(
-                          'Surah Name',
-                          style: const TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                        subtitle: Text(
-                          'Makki • 7 Ayahs',
-                          style: const TextStyle(
-                            color: Colors.black54,
-                            fontSize: 12,
-                          ),
-                        ),
-                        trailing: const Text(
-                          'سورة', // Arabic placeholder
-                          style: TextStyle(
-                            fontFamily: 'Uthmani',
-                            fontSize: 20,
-                            color: Colors.black87,
-                          ),
-                        ),
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const ReadingScreen(),
+                  // TAB 1: Real Surah List from Provider
+                  surahData.when(
+                    loading: () => const Center(
+                      child: CircularProgressIndicator(color: Colors.black87),
+                    ),
+                    error: (err, stack) => Center(child: Text('Error: $err')),
+                    data: (surahs) {
+                      return ListView.separated(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        itemCount: surahs.length,
+                        separatorBuilder: (context, index) =>
+                            const Divider(color: Colors.black12, height: 1),
+                        itemBuilder: (context, index) {
+                          final surah = surahs[index];
+
+                          // Capitalize the first letter of Makkah/Madinah
+                          final type =
+                              surah.type[0].toUpperCase() +
+                              surah.type.substring(1);
+
+                          return ListTile(
+                            contentPadding: const EdgeInsets.symmetric(
+                              vertical: 8.0,
                             ),
+                            leading: Container(
+                              width: 40,
+                              height: 40,
+                              alignment: Alignment.center,
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.black12,
+                              ),
+                              child: Text(
+                                '${surah.id}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            title: Text(
+                              surah.name,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            subtitle: Text(
+                              '$type • ${surah.ayahs} Ayahs',
+                              style: const TextStyle(
+                                color: Colors.black54,
+                                fontSize: 12,
+                              ),
+                            ),
+                            trailing: Text(
+                              surah.arabic,
+                              style: const TextStyle(
+                                fontFamily:
+                                    'Uthmani', // Madinah font for the Arabic name
+                                fontSize: 24,
+                                color: Colors.black87,
+                              ),
+                            ),
+                            onTap: () {
+                              // Arrays in programming are 0-indexed.
+                              // So Page 1 in the book is index 0 in our JSON array.
+                              final pageIndex = surah.startPage - 1;
+
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      ReadingScreen(initialPage: pageIndex),
+                                ),
+                              );
+                            },
                           );
                         },
                       );
@@ -167,15 +198,17 @@ class IndexScreen extends StatelessWidget {
                     itemCount: 30,
                     itemBuilder: (context, index) {
                       return ListTile(
-                        title: Text('Juz ${index + 1}'),
-                        trailing: const Icon(Icons.arrow_forward_ios, size: 14),
+                        title: Text(
+                          'Juz ${index + 1}',
+                          style: const TextStyle(fontWeight: FontWeight.w500),
+                        ),
+                        trailing: const Icon(
+                          Icons.arrow_forward_ios,
+                          size: 14,
+                          color: Colors.black38,
+                        ),
                         onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const ReadingScreen(),
-                            ),
-                          );
+                          // Placeholder tap interaction
                         },
                       );
                     },

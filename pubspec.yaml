@@ -62,6 +62,7 @@ flutter:
   assets:
     - assets/
     - assets/data/
+    - assets/images/quran_pages/
   fonts:
     - family: Uthmani
       fonts:

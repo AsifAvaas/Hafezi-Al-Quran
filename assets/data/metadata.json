@@ -1,0 +1,914 @@
+[
+  {
+    "id": 1,
+    "name": "Al-Fatihah",
+    "arabic": "الفاتحة",
+    "type": "makkah",
+    "ayahs": 7,
+    "start_page": 1
+  },
+  {
+    "id": 2,
+    "name": "Al-Baqarah",
+    "arabic": "البقرة",
+    "type": "madinah",
+    "ayahs": 286,
+    "start_page": 2
+  },
+  {
+    "id": 3,
+    "name": "Ali 'Imran",
+    "arabic": "آل عمران",
+    "type": "madinah",
+    "ayahs": 200,
+    "start_page": 50
+  },
+  {
+    "id": 4,
+    "name": "An-Nisa",
+    "arabic": "النساء",
+    "type": "madinah",
+    "ayahs": 176,
+    "start_page": 77
+  },
+  {
+    "id": 5,
+    "name": "Al-Ma'idah",
+    "arabic": "المائدة",
+    "type": "madinah",
+    "ayahs": 120,
+    "start_page": 106
+  },
+  {
+    "id": 6,
+    "name": "Al-An'am",
+    "arabic": "الأنعام",
+    "type": "makkah",
+    "ayahs": 165,
+    "start_page": 128
+  },
+  {
+    "id": 7,
+    "name": "Al-A'raf",
+    "arabic": "الأعراف",
+    "type": "makkah",
+    "ayahs": 206,
+    "start_page": 151
+  },
+  {
+    "id": 8,
+    "name": "Al-Anfal",
+    "arabic": "الأنفال",
+    "type": "madinah",
+    "ayahs": 75,
+    "start_page": 177
+  },
+  {
+    "id": 9,
+    "name": "At-Tawbah",
+    "arabic": "التوبة",
+    "type": "madinah",
+    "ayahs": 129,
+    "start_page": 187
+  },
+  {
+    "id": 10,
+    "name": "Yunus",
+    "arabic": "يونس",
+    "type": "makkah",
+    "ayahs": 109,
+    "start_page": 208
+  },
+  {
+    "id": 11,
+    "name": "Hud",
+    "arabic": "هود",
+    "type": "makkah",
+    "ayahs": 123,
+    "start_page": 221
+  },
+  {
+    "id": 12,
+    "name": "Yusuf",
+    "arabic": "يوسف",
+    "type": "makkah",
+    "ayahs": 111,
+    "start_page": 235
+  },
+  {
+    "id": 13,
+    "name": "Ar-Ra'd",
+    "arabic": "الرعد",
+    "type": "madinah",
+    "ayahs": 43,
+    "start_page": 249
+  },
+  {
+    "id": 14,
+    "name": "Ibrahim",
+    "arabic": "ابراهيم",
+    "type": "makkah",
+    "ayahs": 52,
+    "start_page": 255
+  },
+  {
+    "id": 15,
+    "name": "Al-Hijr",
+    "arabic": "الحجر",
+    "type": "makkah",
+    "ayahs": 99,
+    "start_page": 261
+  },
+  {
+    "id": 16,
+    "name": "An-Nahl",
+    "arabic": "النحل",
+    "type": "makkah",
+    "ayahs": 128,
+    "start_page": 267
+  },
+  {
+    "id": 17,
+    "name": "Al-Isra",
+    "arabic": "الإسراء",
+    "type": "makkah",
+    "ayahs": 111,
+    "start_page": 282
+  },
+  {
+    "id": 18,
+    "name": "Al-Kahf",
+    "arabic": "الكهف",
+    "type": "makkah",
+    "ayahs": 110,
+    "start_page": 293
+  },
+  {
+    "id": 19,
+    "name": "Maryam",
+    "arabic": "مريم",
+    "type": "makkah",
+    "ayahs": 98,
+    "start_page": 305
+  },
+  {
+    "id": 20,
+    "name": "Taha",
+    "arabic": "طه",
+    "type": "makkah",
+    "ayahs": 135,
+    "start_page": 312
+  },
+  {
+    "id": 21,
+    "name": "Al-Anbya",
+    "arabic": "الأنبياء",
+    "type": "makkah",
+    "ayahs": 112,
+    "start_page": 322
+  },
+  {
+    "id": 22,
+    "name": "Al-Hajj",
+    "arabic": "الحج",
+    "type": "madinah",
+    "ayahs": 78,
+    "start_page": 331
+  },
+  {
+    "id": 23,
+    "name": "Al-Mu'minun",
+    "arabic": "المؤمنون",
+    "type": "makkah",
+    "ayahs": 118,
+    "start_page": 342
+  },
+  {
+    "id": 24,
+    "name": "An-Nur",
+    "arabic": "النور",
+    "type": "madinah",
+    "ayahs": 64,
+    "start_page": 350
+  },
+  {
+    "id": 25,
+    "name": "Al-Furqan",
+    "arabic": "الفرقان",
+    "type": "makkah",
+    "ayahs": 77,
+    "start_page": 359
+  },
+  {
+    "id": 26,
+    "name": "Ash-Shu'ara",
+    "arabic": "الشعراء",
+    "type": "makkah",
+    "ayahs": 227,
+    "start_page": 366
+  },
+  {
+    "id": 27,
+    "name": "An-Naml",
+    "arabic": "النمل",
+    "type": "makkah",
+    "ayahs": 93,
+    "start_page": 376
+  },
+  {
+    "id": 28,
+    "name": "Al-Qasas",
+    "arabic": "القصص",
+    "type": "makkah",
+    "ayahs": 88,
+    "start_page": 385
+  },
+  {
+    "id": 29,
+    "name": "Al-'Ankabut",
+    "arabic": "العنكبوت",
+    "type": "makkah",
+    "ayahs": 69,
+    "start_page": 396
+  },
+  {
+    "id": 30,
+    "name": "Ar-Rum",
+    "arabic": "الروم",
+    "type": "makkah",
+    "ayahs": 60,
+    "start_page": 404
+  },
+  {
+    "id": 31,
+    "name": "Luqman",
+    "arabic": "لقمان",
+    "type": "makkah",
+    "ayahs": 34,
+    "start_page": 411
+  },
+  {
+    "id": 32,
+    "name": "As-Sajdah",
+    "arabic": "السجدة",
+    "type": "makkah",
+    "ayahs": 30,
+    "start_page": 415
+  },
+  {
+    "id": 33,
+    "name": "Al-Ahzab",
+    "arabic": "الأحزاب",
+    "type": "madinah",
+    "ayahs": 73,
+    "start_page": 418
+  },
+  {
+    "id": 34,
+    "name": "Saba",
+    "arabic": "سبإ",
+    "type": "makkah",
+    "ayahs": 54,
+    "start_page": 428
+  },
+  {
+    "id": 35,
+    "name": "Fatir",
+    "arabic": "فاطر",
+    "type": "makkah",
+    "ayahs": 45,
+    "start_page": 434
+  },
+  {
+    "id": 36,
+    "name": "Ya-Sin",
+    "arabic": "يس",
+    "type": "makkah",
+    "ayahs": 83,
+    "start_page": 440
+  },
+  {
+    "id": 37,
+    "name": "As-Saffat",
+    "arabic": "الصافات",
+    "type": "makkah",
+    "ayahs": 182,
+    "start_page": 445
+  },
+  {
+    "id": 38,
+    "name": "Sad",
+    "arabic": "ص",
+    "type": "makkah",
+    "ayahs": 88,
+    "start_page": 452
+  },
+  {
+    "id": 39,
+    "name": "Az-Zumar",
+    "arabic": "الزمر",
+    "type": "makkah",
+    "ayahs": 75,
+    "start_page": 458
+  },
+  {
+    "id": 40,
+    "name": "Ghafir",
+    "arabic": "غافر",
+    "type": "makkah",
+    "ayahs": 85,
+    "start_page": 467
+  },
+  {
+    "id": 41,
+    "name": "Fussilat",
+    "arabic": "فصلت",
+    "type": "makkah",
+    "ayahs": 54,
+    "start_page": 477
+  },
+  {
+    "id": 42,
+    "name": "Ash-Shuraa",
+    "arabic": "الشورى",
+    "type": "makkah",
+    "ayahs": 53,
+    "start_page": 483
+  },
+  {
+    "id": 43,
+    "name": "Az-Zukhruf",
+    "arabic": "الزخرف",
+    "type": "makkah",
+    "ayahs": 89,
+    "start_page": 489
+  },
+  {
+    "id": 44,
+    "name": "Ad-Dukhan",
+    "arabic": "الدخان",
+    "type": "makkah",
+    "ayahs": 59,
+    "start_page": 495
+  },
+  {
+    "id": 45,
+    "name": "Al-Jathiyah",
+    "arabic": "الجاثية",
+    "type": "makkah",
+    "ayahs": 37,
+    "start_page": 498
+  },
+  {
+    "id": 46,
+    "name": "Al-Ahqaf",
+    "arabic": "الأحقاف",
+    "type": "makkah",
+    "ayahs": 35,
+    "start_page": 502
+  },
+  {
+    "id": 47,
+    "name": "Muhammad",
+    "arabic": "محمد",
+    "type": "madinah",
+    "ayahs": 38,
+    "start_page": 506
+  },
+  {
+    "id": 48,
+    "name": "Al-Fath",
+    "arabic": "الفتح",
+    "type": "madinah",
+    "ayahs": 29,
+    "start_page": 511
+  },
+  {
+    "id": 49,
+    "name": "Al-Hujurat",
+    "arabic": "الحجرات",
+    "type": "madinah",
+    "ayahs": 18,
+    "start_page": 515
+  },
+  {
+    "id": 50,
+    "name": "Qaf",
+    "arabic": "ق",
+    "type": "makkah",
+    "ayahs": 45,
+    "start_page": 518
+  },
+  {
+    "id": 51,
+    "name": "Adh-Dhariyat",
+    "arabic": "الذاريات",
+    "type": "makkah",
+    "ayahs": 60,
+    "start_page": 520
+  },
+  {
+    "id": 52,
+    "name": "At-Tur",
+    "arabic": "الطور",
+    "type": "makkah",
+    "ayahs": 49,
+    "start_page": 523
+  },
+  {
+    "id": 53,
+    "name": "An-Najm",
+    "arabic": "النجم",
+    "type": "makkah",
+    "ayahs": 62,
+    "start_page": 526
+  },
+  {
+    "id": 54,
+    "name": "Al-Qamar",
+    "arabic": "القمر",
+    "type": "makkah",
+    "ayahs": 55,
+    "start_page": 528
+  },
+  {
+    "id": 55,
+    "name": "Ar-Rahman",
+    "arabic": "الرحمن",
+    "type": "madinah",
+    "ayahs": 78,
+    "start_page": 531
+  },
+  {
+    "id": 56,
+    "name": "Al-Waqi'ah",
+    "arabic": "الواقعة",
+    "type": "makkah",
+    "ayahs": 96,
+    "start_page": 534
+  },
+  {
+    "id": 57,
+    "name": "Al-Hadid",
+    "arabic": "الحديد",
+    "type": "madinah",
+    "ayahs": 29,
+    "start_page": 537
+  },
+  {
+    "id": 58,
+    "name": "Al-Mujadila",
+    "arabic": "المجادلة",
+    "type": "madinah",
+    "ayahs": 22,
+    "start_page": 542
+  },
+  {
+    "id": 59,
+    "name": "Al-Hashr",
+    "arabic": "الحشر",
+    "type": "madinah",
+    "ayahs": 24,
+    "start_page": 545
+  },
+  {
+    "id": 60,
+    "name": "Al-Mumtahanah",
+    "arabic": "الممتحنة",
+    "type": "madinah",
+    "ayahs": 13,
+    "start_page": 549
+  },
+  {
+    "id": 61,
+    "name": "As-Saf",
+    "arabic": "الصف",
+    "type": "madinah",
+    "ayahs": 14,
+    "start_page": 551
+  },
+  {
+    "id": 62,
+    "name": "Al-Jumu'ah",
+    "arabic": "الجمعة",
+    "type": "madinah",
+    "ayahs": 11,
+    "start_page": 553
+  },
+  {
+    "id": 63,
+    "name": "Al-Munafiqun",
+    "arabic": "المنافقون",
+    "type": "madinah",
+    "ayahs": 11,
+    "start_page": 554
+  },
+  {
+    "id": 64,
+    "name": "At-Taghabun",
+    "arabic": "التغابن",
+    "type": "madinah",
+    "ayahs": 18,
+    "start_page": 556
+  },
+  {
+    "id": 65,
+    "name": "At-Talaq",
+    "arabic": "الطلاق",
+    "type": "madinah",
+    "ayahs": 12,
+    "start_page": 558
+  },
+  {
+    "id": 66,
+    "name": "At-Tahrim",
+    "arabic": "التحريم",
+    "type": "madinah",
+    "ayahs": 12,
+    "start_page": 560
+  },
+  {
+    "id": 67,
+    "name": "Al-Mulk",
+    "arabic": "الملك",
+    "type": "makkah",
+    "ayahs": 30,
+    "start_page": 562
+  },
+  {
+    "id": 68,
+    "name": "Al-Qalam",
+    "arabic": "القلم",
+    "type": "makkah",
+    "ayahs": 52,
+    "start_page": 564
+  },
+  {
+    "id": 69,
+    "name": "Al-Haqqah",
+    "arabic": "الحاقة",
+    "type": "makkah",
+    "ayahs": 52,
+    "start_page": 567
+  },
+  {
+    "id": 70,
+    "name": "Al-Ma'arij",
+    "arabic": "المعارج",
+    "type": "makkah",
+    "ayahs": 44,
+    "start_page": 569
+  },
+  {
+    "id": 71,
+    "name": "Nuh",
+    "arabic": "نوح",
+    "type": "makkah",
+    "ayahs": 28,
+    "start_page": 571
+  },
+  {
+    "id": 72,
+    "name": "Al-Jinn",
+    "arabic": "الجن",
+    "type": "makkah",
+    "ayahs": 28,
+    "start_page": 573
+  },
+  {
+    "id": 73,
+    "name": "Al-Muzzammil",
+    "arabic": "المزمل",
+    "type": "makkah",
+    "ayahs": 20,
+    "start_page": 576
+  },
+  {
+    "id": 74,
+    "name": "Al-Muddaththir",
+    "arabic": "المدثر",
+    "type": "makkah",
+    "ayahs": 56,
+    "start_page": 578
+  },
+  {
+    "id": 75,
+    "name": "Al-Qiyamah",
+    "arabic": "القيامة",
+    "type": "makkah",
+    "ayahs": 40,
+    "start_page": 580
+  },
+  {
+    "id": 76,
+    "name": "Al-Insan",
+    "arabic": "الانسان",
+    "type": "madinah",
+    "ayahs": 31,
+    "start_page": 582
+  },
+  {
+    "id": 77,
+    "name": "Al-Mursalat",
+    "arabic": "المرسلات",
+    "type": "makkah",
+    "ayahs": 50,
+    "start_page": 584
+  },
+  {
+    "id": 78,
+    "name": "An-Naba",
+    "arabic": "النبإ",
+    "type": "makkah",
+    "ayahs": 40,
+    "start_page": 586
+  },
+  {
+    "id": 79,
+    "name": "An-Nazi'at",
+    "arabic": "النازعات",
+    "type": "makkah",
+    "ayahs": 46,
+    "start_page": 587
+  },
+  {
+    "id": 80,
+    "name": "'Abasa",
+    "arabic": "عبس",
+    "type": "makkah",
+    "ayahs": 42,
+    "start_page": 589
+  },
+  {
+    "id": 81,
+    "name": "At-Takwir",
+    "arabic": "التكوير",
+    "type": "makkah",
+    "ayahs": 29,
+    "start_page": 590
+  },
+  {
+    "id": 82,
+    "name": "Al-Infitar",
+    "arabic": "الإنفطار",
+    "type": "makkah",
+    "ayahs": 19,
+    "start_page": 591
+  },
+  {
+    "id": 83,
+    "name": "Al-Mutaffifin",
+    "arabic": "المطففين",
+    "type": "makkah",
+    "ayahs": 36,
+    "start_page": 592
+  },
+  {
+    "id": 84,
+    "name": "Al-Inshiqaq",
+    "arabic": "الإنشقاق",
+    "type": "makkah",
+    "ayahs": 25,
+    "start_page": 594
+  },
+  {
+    "id": 85,
+    "name": "Al-Buruj",
+    "arabic": "البروج",
+    "type": "makkah",
+    "ayahs": 22,
+    "start_page": 595
+  },
+  {
+    "id": 86,
+    "name": "At-Tariq",
+    "arabic": "الطارق",
+    "type": "makkah",
+    "ayahs": 17,
+    "start_page": 596
+  },
+  {
+    "id": 87,
+    "name": "Al-A'la",
+    "arabic": "الأعلى",
+    "type": "makkah",
+    "ayahs": 19,
+    "start_page": 597
+  },
+  {
+    "id": 88,
+    "name": "Al-Ghashiyah",
+    "arabic": "الغاشية",
+    "type": "makkah",
+    "ayahs": 26,
+    "start_page": 597
+  },
+  {
+    "id": 89,
+    "name": "Al-Fajr",
+    "arabic": "الفجر",
+    "type": "makkah",
+    "ayahs": 30,
+    "start_page": 598
+  },
+  {
+    "id": 90,
+    "name": "Al-Balad",
+    "arabic": "البلد",
+    "type": "makkah",
+    "ayahs": 20,
+    "start_page": 600
+  },
+  {
+    "id": 91,
+    "name": "Ash-Shams",
+    "arabic": "الشمس",
+    "type": "makkah",
+    "ayahs": 15,
+    "start_page": 600
+  },
+  {
+    "id": 92,
+    "name": "Al-Layl",
+    "arabic": "الليل",
+    "type": "makkah",
+    "ayahs": 21,
+    "start_page": 601
+  },
+  {
+    "id": 93,
+    "name": "Ad-Duhaa",
+    "arabic": "الضحى",
+    "type": "makkah",
+    "ayahs": 11,
+    "start_page": 602
+  },
+  {
+    "id": 94,
+    "name": "Ash-Sharh",
+    "arabic": "الشرح",
+    "type": "makkah",
+    "ayahs": 8,
+    "start_page": 602
+  },
+  {
+    "id": 95,
+    "name": "At-Tin",
+    "arabic": "التين",
+    "type": "makkah",
+    "ayahs": 8,
+    "start_page": 603
+  },
+  {
+    "id": 96,
+    "name": "Al-'Alaq",
+    "arabic": "العلق",
+    "type": "makkah",
+    "ayahs": 19,
+    "start_page": 603
+  },
+  {
+    "id": 97,
+    "name": "Al-Qadr",
+    "arabic": "القدر",
+    "type": "makkah",
+    "ayahs": 5,
+    "start_page": 604
+  },
+  {
+    "id": 98,
+    "name": "Al-Bayyinah",
+    "arabic": "البينة",
+    "type": "madinah",
+    "ayahs": 8,
+    "start_page": 604
+  },
+  {
+    "id": 99,
+    "name": "Az-Zalzalah",
+    "arabic": "الزلزلة",
+    "type": "madinah",
+    "ayahs": 8,
+    "start_page": 605
+  },
+  {
+    "id": 100,
+    "name": "Al-'Adiyat",
+    "arabic": "العاديات",
+    "type": "makkah",
+    "ayahs": 11,
+    "start_page": 605
+  },
+  {
+    "id": 101,
+    "name": "Al-Qari'ah",
+    "arabic": "القارعة",
+    "type": "makkah",
+    "ayahs": 11,
+    "start_page": 606
+  },
+  {
+    "id": 102,
+    "name": "At-Takathur",
+    "arabic": "التكاثر",
+    "type": "makkah",
+    "ayahs": 8,
+    "start_page": 606
+  },
+  {
+    "id": 103,
+    "name": "Al-'Asr",
+    "arabic": "العصر",
+    "type": "makkah",
+    "ayahs": 3,
+    "start_page": 607
+  },
+  {
+    "id": 104,
+    "name": "Al-Humazah",
+    "arabic": "الهمزة",
+    "type": "makkah",
+    "ayahs": 9,
+    "start_page": 607
+  },
+  {
+    "id": 105,
+    "name": "Al-Fil",
+    "arabic": "الفيل",
+    "type": "makkah",
+    "ayahs": 5,
+    "start_page": 607
+  },
+  {
+    "id": 106,
+    "name": "Quraysh",
+    "arabic": "قريش",
+    "type": "makkah",
+    "ayahs": 4,
+    "start_page": 608
+  },
+  {
+    "id": 107,
+    "name": "Al-Ma'un",
+    "arabic": "الماعون",
+    "type": "makkah",
+    "ayahs": 7,
+    "start_page": 608
+  },
+  {
+    "id": 108,
+    "name": "Al-Kawthar",
+    "arabic": "الكوثر",
+    "type": "makkah",
+    "ayahs": 3,
+    "start_page": 608
+  },
+  {
+    "id": 109,
+    "name": "Al-Kafirun",
+    "arabic": "الكافرون",
+    "type": "makkah",
+    "ayahs": 6,
+    "start_page": 608
+  },
+  {
+    "id": 110,
+    "name": "An-Nasr",
+    "arabic": "النصر",
+    "type": "madinah",
+    "ayahs": 3,
+    "start_page": 609
+  },
+  {
+    "id": 111,
+    "name": "Al-Masad",
+    "arabic": "المسد",
+    "type": "makkah",
+    "ayahs": 5,
+    "start_page": 609
+  },
+  {
+    "id": 112,
+    "name": "Al-Ikhlas",
+    "arabic": "الإخلاص",
+    "type": "makkah",
+    "ayahs": 4,
+    "start_page": 609
+  },
+  {
+    "id": 113,
+    "name": "Al-Falaq",
+    "arabic": "الفلق",
+    "type": "makkah",
+    "ayahs": 5,
+    "start_page": 610
+  },
+  {
+    "id": 114,
+    "name": "An-Nas",
+    "arabic": "الناس",
+    "type": "makkah",
+    "ayahs": 6,
+    "start_page": 610
+  }
+]
