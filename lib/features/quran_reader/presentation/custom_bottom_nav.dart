@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../translations.dart';
 
 class CustomBottomNav extends StatelessWidget {
   final int selectedIndex;
@@ -32,7 +33,7 @@ class CustomBottomNav extends StatelessWidget {
               // Home Tab
               _NavBarItem(
                 icon: Icons.home_rounded,
-                label: 'Home',
+                label: AppTexts.get('navHome', isBangla),
                 isSelected: selectedIndex == 0,
                 onTap: () => onTabSelected(0),
               ),
@@ -40,7 +41,7 @@ class CustomBottomNav extends StatelessWidget {
               // Search Action (Does not change tab)
               _NavBarItem(
                 icon: Icons.search_rounded,
-                label: 'Search',
+                label: AppTexts.get('navSearch', isBangla),
                 isSelected: false,
                 onTap: onSearchTapped,
               ),
@@ -48,7 +49,7 @@ class CustomBottomNav extends StatelessWidget {
               // Bookmarks Tab
               _NavBarItem(
                 icon: Icons.bookmark_rounded,
-                label: 'Bookmarks',
+                label: AppTexts.get('navBookmarks', isBangla),
                 isSelected: selectedIndex == 1,
                 onTap: () => onTabSelected(1),
               ),
@@ -83,7 +84,8 @@ class _NavBarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isSelected ? const Color(0xFF8B6914) : Colors.black45;
+    // final color = isSelected ? const Color(0xFF8B6914) : Colors.black45;
+    final color = isSelected ? const Color(0xFF165d31) : Colors.black45;
 
     return InkWell(
       onTap: onTap,

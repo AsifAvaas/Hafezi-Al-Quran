@@ -71,6 +71,31 @@ class BookmarkNotifier extends Notifier<List<Bookmark>> {
     final encodedList = json.encode(newState.map((b) => b.toMap()).toList());
     await prefs.setString(_storageKey, encodedList);
   }
+
+  // ADD THESE TWO METHODS TO YOUR BOOKMARK NOTIFIER:
+  Future<void> updateBookmark(Bookmark updatedBookmark) async {
+    // Replace the old bookmark with the new one
+    final newState = state
+        .map((b) => b.id == updatedBookmark.id ? updatedBookmark : b)
+        .toList();
+    state = newState;
+
+    // Save to storage
+    final prefs = await SharedPreferences.getInstance();
+    final encodedList = json.encode(newState.map((b) => b.toMap()).toList());
+    await prefs.setString('quran_bookmarks', encodedList); // _storageKey
+  }
+
+  Future<void> deleteBookmark(String id) async {
+    // Filter out the deleted bookmark
+    final newState = state.where((b) => b.id != id).toList();
+    state = newState;
+
+    // Save to storage
+    final prefs = await SharedPreferences.getInstance();
+    final encodedList = json.encode(newState.map((b) => b.toMap()).toList());
+    await prefs.setString('quran_bookmarks', encodedList); // _storageKey
+  }
 }
 
 // The provider we will watch in the UI

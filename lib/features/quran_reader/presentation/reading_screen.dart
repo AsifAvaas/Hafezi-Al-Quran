@@ -4,7 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../index/providers/metadata_provider.dart';
 import '../providers/last_read_provider.dart';
-import '../providers/bookmark_provider.dart'; // Added the new provider
+import '../providers/bookmark_provider.dart';
+import '../providers/language_provider.dart'; // Language state
+import '../translations.dart'; // For number conversion
 
 class ReadingScreen extends ConsumerStatefulWidget {
   final int initialPage;
@@ -57,11 +59,16 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     if (_currentPageNotifier.value != newPage) {
       _currentPageNotifier.value = newPage;
 
+      final isBangla = ref.read(languageProvider);
       ref
           .read(lastReadProvider.notifier)
           .saveLastRead(
             newPage,
-            _getCurrentSurahName(newPage, ref.read(surahMetadataProvider)),
+            _getCurrentSurahName(
+              newPage,
+              ref.read(surahMetadataProvider),
+              isBangla,
+            ),
           );
     }
   }
@@ -73,23 +80,26 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     super.dispose();
   }
 
+  // --- UPDATED: Now supports Bengali names ---
   String _getCurrentSurahName(
     int currentPage,
     AsyncValue<List<dynamic>> surahData,
+    bool isBangla,
   ) {
     return surahData.maybeWhen(
       data: (surahs) {
         String currentName = '';
         for (var surah in surahs) {
           if (surah.startPage <= currentPage) {
-            currentName = surah.name;
+            currentName = isBangla ? surah.nameBn : surah.name;
           } else {
             break;
           }
         }
-        return currentName.isEmpty ? 'Hafezi Quran' : currentName;
+        final defaultTitle = isBangla ? 'হাফেজী আল-কুরআন' : 'Hafezi Quran';
+        return currentName.isEmpty ? defaultTitle : currentName;
       },
-      orElse: () => 'Hafezi Quran',
+      orElse: () => isBangla ? 'হাফেজী আল-কুরআন' : 'Hafezi Quran',
     );
   }
 
@@ -98,34 +108,63 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     _scrollController.jumpTo((pageNumber - 1) * itemHeight);
   }
 
-  // --- NEW: Helper method to format the date beautifully (e.g., Apr 30, 2026) ---
-  String _getFormattedDate() {
+  // --- UPDATED: Bilingual Date Formatter ---
+  String _getFormattedDate(bool isBangla) {
     final now = DateTime.now();
-    final months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    return '${months[now.month - 1]} ${now.day}, ${now.year}';
+
+    if (isBangla) {
+      final monthsBn = [
+        'জানুয়ারি',
+        'ফেব্রুয়ারি',
+        'মার্চ',
+        'এপ্রিল',
+        'মে',
+        'জুন',
+        'জুলাই',
+        'আগস্ট',
+        'সেপ্টেম্বর',
+        'অক্টোবর',
+        'নভেম্বর',
+        'ডিসেম্বর',
+      ];
+      return '${AppTexts.toBanglaNumber(now.day)} ${monthsBn[now.month - 1]}, ${AppTexts.toBanglaNumber(now.year)}';
+    } else {
+      final monthsEn = [
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec',
+      ];
+      return '${monthsEn[now.month - 1]} ${now.day}, ${now.year}';
+    }
   }
 
-  // --- NEW: The Bookmark Dialog Modal ---
+  // --- UPDATED: Bilingual Bookmark Dialog ---
   void _showBookmarkDialog() {
+    final isBangla = ref.read(languageProvider);
     final TextEditingController nameController = TextEditingController();
+
     final int currentPage = _currentPageNotifier.value;
     final String currentSurah = _getCurrentSurahName(
       currentPage,
       ref.read(surahMetadataProvider),
+      isBangla,
     );
+
+    final String pageNumStr = isBangla
+        ? AppTexts.toBanglaNumber(currentPage)
+        : currentPage.toString();
+    final String subtitleText = isBangla
+        ? 'সূরা: $currentSurah • পৃষ্ঠা $pageNumStr'
+        : 'Surah: $currentSurah • Page $currentPage';
 
     showDialog(
       context: context,
@@ -135,18 +174,16 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: const Text(
-            'Add Bookmark',
-            style: TextStyle(fontWeight: FontWeight.bold),
+          title: Text(
+            isBangla ? 'বুকমার্ক যোগ করুন' : 'Add Bookmark',
+            style: const TextStyle(fontWeight: FontWeight.bold),
           ),
           content: Column(
-            mainAxisSize: MainAxisSize
-                .min, // Prevents modal from taking up the whole screen
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Shows the user the auto-calculated info being saved
               Text(
-                'Surah: $currentSurah • Page $currentPage',
+                subtitleText,
                 style: const TextStyle(
                   color: Colors.black54,
                   fontSize: 13,
@@ -158,11 +195,16 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                 controller: nameController,
                 autofocus: true,
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(
-                  hintText: 'Enter bookmark name (e.g., Daily Goal)',
-                  hintStyle: TextStyle(color: Colors.black38, fontSize: 14),
-                  focusedBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(color: Color(0xFF8B6914)),
+                decoration: InputDecoration(
+                  hintText: isBangla
+                      ? 'বুকমার্কের নাম লিখুন (যেমন: প্রতিদিনের লক্ষ্য)'
+                      : 'Enter bookmark name (e.g., Daily Goal)',
+                  hintStyle: const TextStyle(
+                    color: Colors.black38,
+                    fontSize: 14,
+                  ),
+                  focusedBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: Color(0xFF165d31)),
                   ),
                 ),
               ),
@@ -171,44 +213,44 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text(
-                'Cancel',
-                style: TextStyle(color: Colors.black54),
+              child: Text(
+                isBangla ? 'বাতিল' : 'Cancel',
+                style: const TextStyle(color: Colors.black54),
               ),
             ),
             TextButton(
               onPressed: () {
                 final name = nameController.text.trim();
                 if (name.isNotEmpty) {
-                  // 1. Construct the Bookmark object
                   final newBookmark = Bookmark(
-                    id: DateTime.now().millisecondsSinceEpoch
-                        .toString(), // Unique timestamp ID
+                    id: DateTime.now().millisecondsSinceEpoch.toString(),
                     name: name,
                     surahName: currentSurah,
                     page: currentPage,
-                    date: _getFormattedDate(),
+                    date: _getFormattedDate(isBangla),
                   );
 
-                  // 2. Send it to Riverpod to be saved
                   ref.read(bookmarkProvider.notifier).addBookmark(newBookmark);
 
-                  // 3. Close the modal and show a success message
                   Navigator.pop(context);
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Saved "$name" to bookmarks!'),
-                      backgroundColor: const Color(0xFF8B6914),
+                      content: Text(
+                        isBangla
+                            ? '"$name" বুকমার্কে সংরক্ষিত হয়েছে!'
+                            : 'Saved "$name" to bookmarks!',
+                      ),
+                      backgroundColor: const Color(0xFF165d31),
                       duration: const Duration(seconds: 2),
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
                 }
               },
-              child: const Text(
-                'Save',
-                style: TextStyle(
-                  color: Color(0xFF8B6914),
+              child: Text(
+                isBangla ? 'সংরক্ষণ করুন' : 'Save',
+                style: const TextStyle(
+                  color: Color(0xFF165d31),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -219,7 +261,9 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     );
   }
 
+  // --- UPDATED: Bilingual Search Dialog ---
   void _showSearchDialog() {
+    final isBangla = ref.read(languageProvider);
     final TextEditingController searchController = TextEditingController();
 
     showDialog(
@@ -230,33 +274,67 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: const Text(
-            'Go to Page',
-            style: TextStyle(fontWeight: FontWeight.bold),
+          title: Text(
+            isBangla ? 'পৃষ্ঠায় যান' : 'Go to Page',
+            style: const TextStyle(fontWeight: FontWeight.bold),
           ),
           content: TextField(
             controller: searchController,
             keyboardType: TextInputType.number,
             autofocus: true,
-            decoration: const InputDecoration(
-              hintText: 'Enter page (1-611)',
-              hintStyle: TextStyle(color: Colors.black38),
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Color(0xFF8B6914)),
+            decoration: InputDecoration(
+              hintText: isBangla
+                  ? 'পৃষ্ঠা নম্বর দিন (১-৬১১)'
+                  : 'Enter page (1-611)',
+              hintStyle: const TextStyle(color: Colors.black38),
+              focusedBorder: const UnderlineInputBorder(
+                borderSide: BorderSide(color: Color(0xFF165d31)),
               ),
             ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text(
-                'Cancel',
-                style: TextStyle(color: Colors.black54),
+              child: Text(
+                isBangla ? 'বাতিল' : 'Cancel',
+                style: const TextStyle(color: Colors.black54),
               ),
             ),
             TextButton(
               onPressed: () {
-                int? page = int.tryParse(searchController.text);
+                // If they type Bangla numbers, we need to convert to English for parsing
+                String inputText = searchController.text;
+                if (isBangla) {
+                  const bangla = [
+                    '০',
+                    '১',
+                    '২',
+                    '৩',
+                    '৪',
+                    '৫',
+                    '৬',
+                    '৭',
+                    '৮',
+                    '৯',
+                  ];
+                  const english = [
+                    '0',
+                    '1',
+                    '2',
+                    '3',
+                    '4',
+                    '5',
+                    '6',
+                    '7',
+                    '8',
+                    '9',
+                  ];
+                  for (int i = 0; i < 10; i++) {
+                    inputText = inputText.replaceAll(bangla[i], english[i]);
+                  }
+                }
+
+                int? page = int.tryParse(inputText);
                 if (page != null) {
                   if (page < 1) page = 1;
                   if (page > _totalPages) page = _totalPages;
@@ -265,10 +343,10 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                   _jumpToPage(page);
                 }
               },
-              child: const Text(
-                'Go',
-                style: TextStyle(
-                  color: Color(0xFF8B6914),
+              child: Text(
+                isBangla ? 'যান' : 'Go',
+                style: const TextStyle(
+                  color: Color(0xFF165d31),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -286,6 +364,8 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     final statusBarHeight = mq.padding.top;
     final itemHeight = screenWidth * _pageAspectRatio;
 
+    // Watch providers
+    final isBangla = ref.watch(languageProvider);
     final surahData = ref.watch(surahMetadataProvider);
 
     if (!_didInitialScroll) {
@@ -318,6 +398,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
             },
           ),
 
+          // Custom Vertical Fast-Scroll Slider
           Positioned(
             right: 4,
             top: 120,
@@ -344,6 +425,11 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                       double thumbY =
                           percentage * (constraints.maxHeight - thumbHeight);
 
+                      // Convert thumb text to Bangla if needed
+                      final displayPageNum = isBangla
+                          ? AppTexts.toBanglaNumber(currentPage)
+                          : currentPage.toString();
+
                       return Stack(
                         children: [
                           Container(color: Colors.transparent),
@@ -354,7 +440,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                             width: 36,
                             child: Container(
                               decoration: BoxDecoration(
-                                color: const Color(0xFF8B6914).withOpacity(0.9),
+                                color: const Color(0xFF165d31).withOpacity(0.9),
                                 borderRadius: BorderRadius.circular(18),
                                 boxShadow: const [
                                   BoxShadow(
@@ -366,7 +452,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                               ),
                               alignment: Alignment.center,
                               child: Text(
-                                '$currentPage',
+                                displayPageNum,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 12,
@@ -384,6 +470,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
             ),
           ),
 
+          // Animated Top Bar
           Positioned(
             top: 0,
             left: 0,
@@ -397,10 +484,13 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                 builder: (context, page, child) {
                   return _TopBar(
                     statusBarHeight: statusBarHeight,
-                    surahName: _getCurrentSurahName(page, surahData),
+                    // Pass isBangla into the calculation
+                    surahName: _getCurrentSurahName(page, surahData, isBangla),
+                    semanticBack: isBangla ? 'পেছনে' : 'Back',
+                    semanticBookmark: isBangla ? 'বুকমার্ক' : 'Bookmark',
+                    semanticSearch: isBangla ? 'অনুসন্ধান' : 'Search',
                     onBack: () => Navigator.of(context).pop(),
-                    onBookmark:
-                        _showBookmarkDialog, // --- NEW: Connected the modal! ---
+                    onBookmark: _showBookmarkDialog,
                     onSearch: _showSearchDialog,
                   );
                 },
@@ -413,9 +503,16 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   }
 }
 
+// =============================================================================
+// Top bar widget
+// =============================================================================
+
 class _TopBar extends StatelessWidget {
   final double statusBarHeight;
   final String surahName;
+  final String semanticBack;
+  final String semanticBookmark;
+  final String semanticSearch;
   final VoidCallback onBack;
   final VoidCallback onBookmark;
   final VoidCallback onSearch;
@@ -423,6 +520,9 @@ class _TopBar extends StatelessWidget {
   const _TopBar({
     required this.statusBarHeight,
     required this.surahName,
+    required this.semanticBack,
+    required this.semanticBookmark,
+    required this.semanticSearch,
     required this.onBack,
     required this.onBookmark,
     required this.onSearch,
@@ -448,7 +548,7 @@ class _TopBar extends StatelessWidget {
               children: [
                 _TopBarButton(
                   icon: Icons.arrow_back_ios_new_rounded,
-                  semanticLabel: 'Back',
+                  semanticLabel: semanticBack,
                   onTap: onBack,
                 ),
                 Expanded(
@@ -464,13 +564,13 @@ class _TopBar extends StatelessWidget {
                 ),
                 _TopBarButton(
                   icon: Icons.bookmark_border_rounded,
-                  semanticLabel: 'Bookmark',
+                  semanticLabel: semanticBookmark,
                   onTap: onBookmark,
                 ),
                 const SizedBox(width: 2),
                 _TopBarButton(
                   icon: Icons.search_rounded,
-                  semanticLabel: 'Search',
+                  semanticLabel: semanticSearch,
                   onTap: onSearch,
                 ),
                 const SizedBox(width: 6),
@@ -509,7 +609,7 @@ class _TopBarButton extends StatelessWidget {
           child: SizedBox(
             width: 48,
             height: 48,
-            child: Icon(icon, size: 22, color: const Color(0xFF8B6914)),
+            child: Icon(icon, size: 22, color: const Color(0xFF165d31)),
           ),
         ),
       ),
