@@ -5,6 +5,8 @@ import '../providers/metadata_provider.dart';
 import '../../quran_reader/providers/last_read_provider.dart';
 import '../../quran_reader/presentation/bookmark_screen.dart';
 import '../../quran_reader/presentation/custom_bottom_nav.dart';
+import '../../quran_reader/providers/language_provider.dart';
+import '../../quran_reader/translations.dart';
 
 class IndexScreen extends ConsumerStatefulWidget {
   const IndexScreen({super.key});
@@ -15,11 +17,10 @@ class IndexScreen extends ConsumerStatefulWidget {
 
 class _IndexScreenState extends ConsumerState<IndexScreen> {
   int _selectedIndex = 0;
-  bool _isBangla = false;
 
   void _showSearchDialog() {
     final TextEditingController searchController = TextEditingController();
-
+    final isBangla = ref.watch(languageProvider);
     showDialog(
       context: context,
       builder: (context) {
@@ -28,27 +29,27 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: const Text(
-            'Go to Page',
+          title: Text(
+            AppTexts.get('goToPage', isBangla),
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
           content: TextField(
             controller: searchController,
             keyboardType: TextInputType.number,
             autofocus: true,
-            decoration: const InputDecoration(
-              hintText: 'Enter page (1-611)',
+            decoration: InputDecoration(
+              hintText: AppTexts.get('enterPage', isBangla),
               hintStyle: TextStyle(color: Colors.black38),
               focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Color(0xFF8B6914)),
+                borderSide: BorderSide(color: Color(0xFF165d31)),
               ),
             ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text(
-                'Cancel',
+              child: Text(
+                AppTexts.get('cancel', isBangla),
                 style: TextStyle(color: Colors.black54),
               ),
             ),
@@ -69,10 +70,10 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                   );
                 }
               },
-              child: const Text(
-                'Go',
+              child: Text(
+                AppTexts.get('go', isBangla),
                 style: TextStyle(
-                  color: Color(0xFF8B6914),
+                  color: Color(0xFF165d31),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -85,6 +86,7 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isBangla = ref.watch(languageProvider);
     // We wrap the ENTIRE Scaffold in the TabController so the AppBar can see it.
     return DefaultTabController(
       length: 2,
@@ -97,8 +99,8 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
             ? AppBar(
                 backgroundColor: Colors.transparent,
                 elevation: 0,
-                title: const Text(
-                  'Hafezi Al-Quran',
+                title: Text(
+                  AppTexts.get('appTitle', isBangla),
                   style: TextStyle(
                     color: Colors.black87,
                     fontWeight: FontWeight.w600,
@@ -106,13 +108,13 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                   ),
                 ),
                 centerTitle: true,
-                bottom: const TabBar(
+                bottom: TabBar(
                   indicatorColor: Colors.black87,
                   labelColor: Colors.black87,
                   unselectedLabelColor: Colors.black38,
                   tabs: [
-                    Tab(text: 'SURAH'),
-                    Tab(text: 'PARA'),
+                    Tab(text: AppTexts.get('tabSurah', isBangla)),
+                    Tab(text: AppTexts.get('tabPara', isBangla)),
                   ],
                 ),
               )
@@ -122,17 +124,11 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
 
         bottomNavigationBar: CustomBottomNav(
           selectedIndex: _selectedIndex,
-          isBangla: _isBangla,
-          onTabSelected: (index) {
-            setState(() {
-              _selectedIndex = index;
-            });
-          },
+          isBangla: isBangla,
+          onTabSelected: (index) => setState(() => _selectedIndex = index),
           onSearchTapped: _showSearchDialog,
           onLanguageTapped: () {
-            setState(() {
-              _isBangla = !_isBangla;
-            });
+            ref.read(languageProvider.notifier).toggleLanguage();
           },
         ),
       ),
@@ -144,7 +140,39 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
     final surahData = ref.watch(surahMetadataProvider);
     final paraData = ref.watch(paraMetadataProvider);
     final lastRead = ref.watch(lastReadProvider);
-
+    final isBangla = ref.watch(languageProvider);
+    String displaySurahName = AppTexts.get('startReading', isBangla);
+    String lastReadSubtitle;
+    if (lastRead != null) {
+      // Translate the word "Page" and the actual page number
+      String pageWord = AppTexts.get('page', isBangla);
+      String pageNum = isBangla
+          ? AppTexts.toBanglaNumber(lastRead.page)
+          : lastRead.page.toString();
+      lastReadSubtitle = '$pageWord $pageNum';
+    } else {
+      // Fallback if no last read exists
+      lastReadSubtitle = isBangla
+          ? 'আল-ফাতিহা • পৃষ্ঠা ১'
+          : 'Al-Fatihah • Page 1';
+    }
+    if (lastRead != null) {
+      displaySurahName = surahData.maybeWhen(
+        data: (surahs) {
+          String name = lastRead.surahName; // Fallback to saved name
+          for (var surah in surahs) {
+            // Find which Surah this page belongs to
+            if (surah.startPage <= lastRead.page) {
+              name = isBangla ? surah.nameBn : surah.name;
+            } else {
+              break;
+            }
+          }
+          return name;
+        },
+        orElse: () => lastRead.surahName, // Fallback if data is loading
+      );
+    }
     return Column(
       children: [
         // Dynamic Hero Section: Resume Reading Card
@@ -165,7 +193,7 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(24.0),
               decoration: BoxDecoration(
-                color: Colors.black87,
+                color: Color(0xFF165D31),
                 borderRadius: BorderRadius.circular(16.0),
                 boxShadow: [
                   BoxShadow(
@@ -178,12 +206,12 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Row(
+                  Row(
                     children: [
                       Icon(Icons.menu_book, color: Colors.white70, size: 20),
                       SizedBox(width: 8),
                       Text(
-                        'Last Read',
+                        AppTexts.get('lastRead', isBangla),
                         style: TextStyle(
                           color: Colors.white70,
                           fontSize: 14,
@@ -192,20 +220,18 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   Text(
-                    lastRead?.surahName ?? 'Start Reading',
+                    displaySurahName,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  SizedBox(height: 4),
                   Text(
-                    lastRead != null
-                        ? 'Page ${lastRead.page}'
-                        : 'Al-Fatihah • Page 1',
+                    lastReadSubtitle,
                     style: const TextStyle(color: Colors.white54, fontSize: 14),
                   ),
                 ],
@@ -218,7 +244,7 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
         Expanded(
           child: TabBarView(
             children: [
-              // SURAH LIST
+              // ─── SURAH LIST ──────────────────────────────────────────────
               surahData.when(
                 loading: () => const Center(
                   child: CircularProgressIndicator(color: Colors.black87),
@@ -232,8 +258,27 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                         const Divider(color: Colors.black12, height: 1),
                     itemBuilder: (context, index) {
                       final surah = surahs[index];
-                      final type =
+
+                      // 1. Translate Makkah / Madinah
+                      final typeEn =
                           surah.type[0].toUpperCase() + surah.type.substring(1);
+                      final typeBn = surah.type.toLowerCase() == 'makkah'
+                          ? 'মাক্কী'
+                          : 'মাদানী';
+                      final displayType = isBangla ? typeBn : typeEn;
+
+                      // 2. Translate Ayahs Count
+                      final ayahsCount = isBangla
+                          ? '${AppTexts.toBanglaNumber(surah.ayahs)} আয়াত'
+                          : '${surah.ayahs} Ayahs';
+
+                      // 3. Get proper Name and ID
+                      // Make sure your Surah model has nameBn added to it!
+                      final surahName = isBangla ? surah.nameBn : surah.name;
+                      // final surahName = surah.name;
+                      final surahId = isBangla
+                          ? AppTexts.toBanglaNumber(surah.id)
+                          : '${surah.id}';
 
                       return ListTile(
                         contentPadding: const EdgeInsets.symmetric(
@@ -248,16 +293,16 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                             color: Colors.black12,
                           ),
                           child: Text(
-                            '${surah.id}',
+                            surahId, // Translated ID
                             style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                         ),
                         title: Text(
-                          surah.name,
+                          surahName, // Translated Name
                           style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         subtitle: Text(
-                          '$type • ${surah.ayahs} Ayahs',
+                          '$displayType • $ayahsCount', // Translated Subtitle
                           style: const TextStyle(
                             color: Colors.black54,
                             fontSize: 12,
@@ -287,7 +332,7 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                 },
               ),
 
-              // PARA LIST
+              // ─── PARA LIST ───────────────────────────────────────────────
               paraData.when(
                 loading: () => const Center(
                   child: CircularProgressIndicator(color: Colors.black87),
@@ -302,6 +347,21 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                     itemBuilder: (context, index) {
                       final para = paras[index];
 
+                      // Because paras is a Map (not a custom class), we can grab name_bn directly
+                      final paraIdNum = para['id'] as int;
+                      final paraIdStr = isBangla
+                          ? AppTexts.toBanglaNumber(paraIdNum)
+                          : '$paraIdNum';
+
+                      // Translate Title and Name
+                      final paraTitle = isBangla
+                          ? 'পারা $paraIdStr'
+                          : 'Para $paraIdNum';
+                      final paraName = isBangla
+                          ? para['name_bn']
+                          : para['name'];
+                      // final paraName = para['name'];
+
                       return ListTile(
                         contentPadding: const EdgeInsets.symmetric(
                           vertical: 8.0,
@@ -315,16 +375,16 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                             color: Colors.black12,
                           ),
                           child: Text(
-                            '${para['id']}',
+                            paraIdStr, // Translated ID
                             style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                         ),
                         title: Text(
-                          'Para ${para['id']}',
+                          paraTitle, // Translated Title (e.g., পারা ১)
                           style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         subtitle: Text(
-                          para['name'],
+                          paraName, // Translated Phonetic Name
                           style: const TextStyle(
                             color: Colors.black54,
                             fontSize: 12,

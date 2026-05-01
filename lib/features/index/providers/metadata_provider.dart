@@ -7,6 +7,7 @@ class Surah {
   final int id;
   final String name;
   final String arabic;
+  final String nameBn;
   final String type;
   final int ayahs;
   final int startPage;
@@ -15,6 +16,7 @@ class Surah {
     required this.id,
     required this.name,
     required this.arabic,
+    required this.nameBn,
     required this.type,
     required this.ayahs,
     required this.startPage,
@@ -25,6 +27,7 @@ class Surah {
     return Surah(
       id: json['id'],
       name: json['name'],
+      nameBn: json['name_bn'],
       arabic: json['arabic'],
       type: json['type'],
       ayahs: json['ayahs'],
