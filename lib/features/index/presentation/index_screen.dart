@@ -5,6 +5,7 @@ import '../providers/metadata_provider.dart';
 import '../../quran_reader/providers/last_read_provider.dart';
 import '../../quran_reader/presentation/bookmark_screen.dart';
 import '../../quran_reader/presentation/custom_bottom_nav.dart';
+import '../../quran_reader/presentation/search_dialog.dart';
 import '../../quran_reader/providers/language_provider.dart';
 import '../../quran_reader/translations.dart';
 
@@ -19,68 +20,9 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
   int _selectedIndex = 0;
 
   void _showSearchDialog() {
-    final TextEditingController searchController = TextEditingController();
-    final isBangla = ref.watch(languageProvider);
     showDialog(
       context: context,
-      builder: (context) {
-        return AlertDialog(
-          backgroundColor: const Color(0xFFFAF8F5),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          title: Text(
-            AppTexts.get('goToPage', isBangla),
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-          content: TextField(
-            controller: searchController,
-            keyboardType: TextInputType.number,
-            autofocus: true,
-            decoration: InputDecoration(
-              hintText: AppTexts.get('enterPage', isBangla),
-              hintStyle: TextStyle(color: Colors.black38),
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Color(0xFF165d31)),
-              ),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(
-                AppTexts.get('cancel', isBangla),
-                style: TextStyle(color: Colors.black54),
-              ),
-            ),
-            TextButton(
-              onPressed: () {
-                int? parsedPage = int.tryParse(searchController.text);
-                if (parsedPage != null) {
-                  int validPage = parsedPage;
-                  if (validPage < 1) validPage = 1;
-                  if (validPage > 611) validPage = 611;
-                  Navigator.pop(context);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          ReadingScreen(initialPage: validPage - 2),
-                    ),
-                  );
-                }
-              },
-              child: Text(
-                AppTexts.get('go', isBangla),
-                style: TextStyle(
-                  color: Color(0xFF165d31),
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-        );
-      },
+      builder: (context) => const GlobalSearchDialog(),
     );
   }
 
@@ -101,7 +43,7 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                 elevation: 0,
                 title: Text(
                   AppTexts.get('appTitle', isBangla),
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.black87,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 1.2,
@@ -119,9 +61,23 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                 ),
               )
             : null, // Let BookmarkScreen render its own AppBar
+        // --- CHANGED THIS SECTION ---
+        body: Stack(
+          children: [
+            // 1. INVISIBLE WIDGET TO PRE-WARM THE FONT
+            const Offstage(
+              child: Text(
+                'অ',
+                style: TextStyle(fontFamily: 'BanglaFont'),
+              ), // Make sure 'BanglaFont' matches your pubspec.yaml!
+            ),
 
-        body: _selectedIndex == 0 ? _buildHomeBody() : const BookmarkScreen(),
+            // 2. YOUR NORMAL BODY CONTENT
+            _selectedIndex == 0 ? _buildHomeBody() : const BookmarkScreen(),
+          ],
+        ),
 
+        // -----------------------------
         bottomNavigationBar: CustomBottomNav(
           selectedIndex: _selectedIndex,
           isBangla: isBangla,
@@ -144,17 +100,19 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
     String displaySurahName = AppTexts.get('startReading', isBangla);
     String lastReadSubtitle;
     if (lastRead != null) {
-      // Translate the word "Page" and the actual page number
+      // Translate the word "Page" and the actual page number.
+      // lastRead.page is the file number (page_N.webp); the cover page was
+      // left out of the file set, so the page shown to the user is one higher.
       String pageWord = AppTexts.get('page', isBangla);
       String pageNum = isBangla
-          ? AppTexts.toBanglaNumber(lastRead.page)
-          : lastRead.page.toString();
+          ? AppTexts.toBanglaNumber(lastRead.page + 1)
+          : (lastRead.page + 1).toString();
       lastReadSubtitle = '$pageWord $pageNum';
     } else {
       // Fallback if no last read exists
       lastReadSubtitle = isBangla
-          ? 'আল-ফাতিহা • পৃষ্ঠা ১'
-          : 'Al-Fatihah • Page 1';
+          ? 'আল-ফাতিহা • পৃষ্ঠা ২'
+          : 'Al-Fatihah • Page 2';
     }
     if (lastRead != null) {
       displaySurahName = surahData.maybeWhen(

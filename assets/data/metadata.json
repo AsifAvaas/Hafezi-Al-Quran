@@ -3,7 +3,7 @@
     "id": 1,
     "name": "Al-Fatihah",
     "name_bn": "আল-ফাতিহা",
-    "arabic": "الفاتحة",
+    "arabic": "الْفَاتِحَة",
     "type": "makkah",
     "ayahs": 7,
     "start_page": 1
@@ -12,7 +12,7 @@
     "id": 2,
     "name": "Al-Baqarah",
     "name_bn": "আল-বাকারাহ",
-    "arabic": "البقرة",
+    "arabic": "الْبَقَرَة",
     "type": "madinah",
     "ayahs": 286,
     "start_page": 2
@@ -21,7 +21,7 @@
     "id": 3,
     "name": "Al 'Imran",
     "name_bn": "আল ইমরান",
-    "arabic": "آل عمران",
+    "arabic": "آلِ عِمْرَان",
     "type": "madinah",
     "ayahs": 200,
     "start_page": 50
@@ -30,7 +30,7 @@
     "id": 4,
     "name": "An-Nisa",
     "name_bn": "আন-নিসা",
-    "arabic": "النساء",
+    "arabic": "النِّسَاء",
     "type": "madinah",
     "ayahs": 176,
     "start_page": 77
@@ -39,7 +39,7 @@
     "id": 5,
     "name": "Al-Ma'idah",
     "name_bn": "আল-মায়িদাহ",
-    "arabic": "المائدة",
+    "arabic": "الْمَائِدَة",
     "type": "madinah",
     "ayahs": 120,
     "start_page": 106
@@ -48,7 +48,7 @@
     "id": 6,
     "name": "Al-An'am",
     "name_bn": "আল-আন'আম",
-    "arabic": "الأنعام",
+    "arabic": "الْأَنْعَام",
     "type": "makkah",
     "ayahs": 165,
     "start_page": 128
@@ -57,7 +57,7 @@
     "id": 7,
     "name": "Al-A'raf",
     "name_bn": "আল-আ'রাফ",
-    "arabic": "الأعراف",
+    "arabic": "الْأَعْرَاف",
     "type": "makkah",
     "ayahs": 206,
     "start_page": 151
@@ -66,7 +66,7 @@
     "id": 8,
     "name": "Al-Anfal",
     "name_bn": "আল-আনফাল",
-    "arabic": "الأنفال",
+    "arabic": "الْأَنْفَال",
     "type": "madinah",
     "ayahs": 75,
     "start_page": 177
@@ -75,7 +75,7 @@
     "id": 9,
     "name": "At-Tawbah",
     "name_bn": "আত-তাওবাহ",
-    "arabic": "التوبة",
+    "arabic": "التَّوْبَة",
     "type": "madinah",
     "ayahs": 129,
     "start_page": 187
@@ -84,7 +84,7 @@
     "id": 10,
     "name": "Yunus",
     "name_bn": "ইউনুস",
-    "arabic": "يونس",
+    "arabic": "يُونُس",
     "type": "makkah",
     "ayahs": 109,
     "start_page": 208
@@ -93,7 +93,7 @@
     "id": 11,
     "name": "Hud",
     "name_bn": "হুদ",
-    "arabic": "هود",
+    "arabic": "هُود",
     "type": "makkah",
     "ayahs": 123,
     "start_page": 221
@@ -102,7 +102,7 @@
     "id": 12,
     "name": "Yusuf",
     "name_bn": "ইউসুফ",
-    "arabic": "يوسف",
+    "arabic": "يُوسُف",
     "type": "makkah",
     "ayahs": 111,
     "start_page": 235
@@ -111,7 +111,7 @@
     "id": 13,
     "name": "Ar-Ra'd",
     "name_bn": "আর-রাদ",
-    "arabic": "الرعد",
+    "arabic": "الرَّعْد",
     "type": "madinah",
     "ayahs": 43,
     "start_page": 249
@@ -120,7 +120,7 @@
     "id": 14,
     "name": "Ibrahim",
     "name_bn": "ইবরাহীম",
-    "arabic": "ابراهيم",
+    "arabic": "إِبْرَاهِيم",
     "type": "makkah",
     "ayahs": 52,
     "start_page": 255
@@ -129,7 +129,7 @@
     "id": 15,
     "name": "Al-Hijr",
     "name_bn": "আল-হিজর",
-    "arabic": "الحجر",
+    "arabic": "الْحِجْر",
     "type": "makkah",
     "ayahs": 99,
     "start_page": 261
@@ -138,7 +138,7 @@
     "id": 16,
     "name": "An-Nahl",
     "name_bn": "আন-নাহল",
-    "arabic": "النحل",
+    "arabic": "النَّحْل",
     "type": "makkah",
     "ayahs": 128,
     "start_page": 267
@@ -147,7 +147,7 @@
     "id": 17,
     "name": "Al-Isra",
     "name_bn": "আল-ইসরা",
-    "arabic": "الإسراء",
+    "arabic": "الْإِسْرَاء",
     "type": "makkah",
     "ayahs": 111,
     "start_page": 282
@@ -156,7 +156,7 @@
     "id": 18,
     "name": "Al-Kahf",
     "name_bn": "আল-কাহফ",
-    "arabic": "الكهف",
+    "arabic": "الْكَهْف",
     "type": "makkah",
     "ayahs": 110,
     "start_page": 293
@@ -165,7 +165,7 @@
     "id": 19,
     "name": "Maryam",
     "name_bn": "মারইয়াম",
-    "arabic": "مريم",
+    "arabic": "مَرْيَم",
     "type": "makkah",
     "ayahs": 98,
     "start_page": 305
@@ -174,7 +174,7 @@
     "id": 20,
     "name": "Taha",
     "name_bn": "ত্বাহা",
-    "arabic": "طه",
+    "arabic": "طٰهٰ",
     "type": "makkah",
     "ayahs": 135,
     "start_page": 312
@@ -183,7 +183,7 @@
     "id": 21,
     "name": "Al-Anbya",
     "name_bn": "আল-আম্বিয়া",
-    "arabic": "الأنبياء",
+    "arabic": "الْأَنْبِيَاء",
     "type": "makkah",
     "ayahs": 112,
     "start_page": 322
@@ -192,7 +192,7 @@
     "id": 22,
     "name": "Al-Hajj",
     "name_bn": "আল-হজ্জ",
-    "arabic": "الحج",
+    "arabic": "الْحَجّ",
     "type": "madinah",
     "ayahs": 78,
     "start_page": 331
@@ -201,7 +201,7 @@
     "id": 23,
     "name": "Al-Mu'minun",
     "name_bn": "আল-মুমিনুন",
-    "arabic": "المؤمنون",
+    "arabic": "الْمُؤْمِنُون",
     "type": "makkah",
     "ayahs": 118,
     "start_page": 342
@@ -210,7 +210,7 @@
     "id": 24,
     "name": "An-Nur",
     "name_bn": "আন-নূর",
-    "arabic": "النور",
+    "arabic": "النُّور",
     "type": "madinah",
     "ayahs": 64,
     "start_page": 350
@@ -219,7 +219,7 @@
     "id": 25,
     "name": "Al-Furqan",
     "name_bn": "আল-ফুরকান",
-    "arabic": "الفرقان",
+    "arabic": "الْفُرْقَان",
     "type": "makkah",
     "ayahs": 77,
     "start_page": 359
@@ -228,7 +228,7 @@
     "id": 26,
     "name": "Ash-Shu'ara",
     "name_bn": "আশ-শুআরা",
-    "arabic": "الشعراء",
+    "arabic": "الشُّعَرَاء",
     "type": "makkah",
     "ayahs": 227,
     "start_page": 366
@@ -237,7 +237,7 @@
     "id": 27,
     "name": "An-Naml",
     "name_bn": "আন-নমল",
-    "arabic": "النمل",
+    "arabic": "النَّمْل",
     "type": "makkah",
     "ayahs": 93,
     "start_page": 376
@@ -246,7 +246,7 @@
     "id": 28,
     "name": "Al-Qasas",
     "name_bn": "আল-কাসাস",
-    "arabic": "القصص",
+    "arabic": "الْقَصَص",
     "type": "makkah",
     "ayahs": 88,
     "start_page": 385
@@ -255,7 +255,7 @@
     "id": 29,
     "name": "Al-'Ankabut",
     "name_bn": "আল-আনকাবূত",
-    "arabic": "العنكبوت",
+    "arabic": "الْعَنْكَبُوت",
     "type": "makkah",
     "ayahs": 69,
     "start_page": 396
@@ -264,7 +264,7 @@
     "id": 30,
     "name": "Ar-Rum",
     "name_bn": "আর-রূম",
-    "arabic": "الروم",
+    "arabic": "الرُّوم",
     "type": "makkah",
     "ayahs": 60,
     "start_page": 404
@@ -273,7 +273,7 @@
     "id": 31,
     "name": "Luqman",
     "name_bn": "লুকমান",
-    "arabic": "لقمان",
+    "arabic": "لُقْمَان",
     "type": "makkah",
     "ayahs": 34,
     "start_page": 411
@@ -282,7 +282,7 @@
     "id": 32,
     "name": "As-Sajdah",
     "name_bn": "আস-সাজদাহ",
-    "arabic": "السجدة",
+    "arabic": "السَّجْدَة",
     "type": "makkah",
     "ayahs": 30,
     "start_page": 415
@@ -291,7 +291,7 @@
     "id": 33,
     "name": "Al-Ahzab",
     "name_bn": "আল-আহযাব",
-    "arabic": "الأحزاب",
+    "arabic": "الْأَحْزَاب",
     "type": "madinah",
     "ayahs": 73,
     "start_page": 418
@@ -300,7 +300,7 @@
     "id": 34,
     "name": "Saba",
     "name_bn": "সাবা",
-    "arabic": "سبإ",
+    "arabic": "سَبَأ",
     "type": "makkah",
     "ayahs": 54,
     "start_page": 428
@@ -309,7 +309,7 @@
     "id": 35,
     "name": "Fatir",
     "name_bn": "ফাতির",
-    "arabic": "فاطر",
+    "arabic": "فَاطِر",
     "type": "makkah",
     "ayahs": 45,
     "start_page": 434
@@ -318,7 +318,7 @@
     "id": 36,
     "name": "Ya-Sin",
     "name_bn": "ইয়াসীন",
-    "arabic": "يس",
+    "arabic": "يٰسٓ",
     "type": "makkah",
     "ayahs": 83,
     "start_page": 440
@@ -327,7 +327,7 @@
     "id": 37,
     "name": "As-Saffat",
     "name_bn": "আস-সাফফাত",
-    "arabic": "الصافات",
+    "arabic": "الصَّافَّات",
     "type": "makkah",
     "ayahs": 182,
     "start_page": 445
@@ -336,7 +336,7 @@
     "id": 38,
     "name": "Sad",
     "name_bn": "সোয়াদ",
-    "arabic": "ص",
+    "arabic": "صٓ",
     "type": "makkah",
     "ayahs": 88,
     "start_page": 452
@@ -345,7 +345,7 @@
     "id": 39,
     "name": "Az-Zumar",
     "name_bn": "আয-যুমার",
-    "arabic": "الزمر",
+    "arabic": "الزُّمَر",
     "type": "makkah",
     "ayahs": 75,
     "start_page": 458
@@ -354,7 +354,7 @@
     "id": 40,
     "name": "Ghafir",
     "name_bn": "গাফির",
-    "arabic": "غافر",
+    "arabic": "غَافِر",
     "type": "makkah",
     "ayahs": 85,
     "start_page": 467
@@ -363,7 +363,7 @@
     "id": 41,
     "name": "Fussilat",
     "name_bn": "ফুসসিলাত",
-    "arabic": "فصلت",
+    "arabic": "فُصِّلَتْ",
     "type": "makkah",
     "ayahs": 54,
     "start_page": 477
@@ -372,7 +372,7 @@
     "id": 42,
     "name": "Ash-Shuraa",
     "name_bn": "আশ-শূরা",
-    "arabic": "الشورى",
+    "arabic": "الشُّورَىٰ",
     "type": "makkah",
     "ayahs": 53,
     "start_page": 483
@@ -381,7 +381,7 @@
     "id": 43,
     "name": "Az-Zukhruf",
     "name_bn": "আয-যুখরুফ",
-    "arabic": "الزخرف",
+    "arabic": "الزُّخْرُف",
     "type": "makkah",
     "ayahs": 89,
     "start_page": 489
@@ -390,7 +390,7 @@
     "id": 44,
     "name": "Ad-Dukhan",
     "name_bn": "আদ-দুখান",
-    "arabic": "الدخان",
+    "arabic": "الدُّخَان",
     "type": "makkah",
     "ayahs": 59,
     "start_page": 495
@@ -399,7 +399,7 @@
     "id": 45,
     "name": "Al-Jathiyah",
     "name_bn": "আল-জাসিয়াহ",
-    "arabic": "الجاثية",
+    "arabic": "الْجَاثِيَة",
     "type": "makkah",
     "ayahs": 37,
     "start_page": 498
@@ -408,7 +408,7 @@
     "id": 46,
     "name": "Al-Ahqaf",
     "name_bn": "আল-আহকাফ",
-    "arabic": "الأحقاف",
+    "arabic": "الْأَحْقَاف",
     "type": "makkah",
     "ayahs": 35,
     "start_page": 502
@@ -417,7 +417,7 @@
     "id": 47,
     "name": "Muhammad",
     "name_bn": "মুহাম্মদ",
-    "arabic": "محمد",
+    "arabic": "مُحَمَّد",
     "type": "madinah",
     "ayahs": 38,
     "start_page": 506
@@ -426,7 +426,7 @@
     "id": 48,
     "name": "Al-Fath",
     "name_bn": "আল-ফাতহ",
-    "arabic": "الفتح",
+    "arabic": "الْفَتْح",
     "type": "madinah",
     "ayahs": 29,
     "start_page": 511
@@ -435,7 +435,7 @@
     "id": 49,
     "name": "Al-Hujurat",
     "name_bn": "আল-হুজুরাত",
-    "arabic": "الحجرات",
+    "arabic": "الْحُجُرَات",
     "type": "madinah",
     "ayahs": 18,
     "start_page": 515
@@ -444,7 +444,7 @@
     "id": 50,
     "name": "Qaf",
     "name_bn": "ক্বাফ",
-    "arabic": "ق",
+    "arabic": "قٓ",
     "type": "makkah",
     "ayahs": 45,
     "start_page": 518
@@ -453,7 +453,7 @@
     "id": 51,
     "name": "Adh-Dhariyat",
     "name_bn": "আয-যারিয়াত",
-    "arabic": "الذاريات",
+    "arabic": "الذَّارِيَات",
     "type": "makkah",
     "ayahs": 60,
     "start_page": 520
@@ -462,7 +462,7 @@
     "id": 52,
     "name": "At-Tur",
     "name_bn": "আত-তূর",
-    "arabic": "الطور",
+    "arabic": "الطُّور",
     "type": "makkah",
     "ayahs": 49,
     "start_page": 523
@@ -471,7 +471,7 @@
     "id": 53,
     "name": "An-Najm",
     "name_bn": "আন-নাজম",
-    "arabic": "النجم",
+    "arabic": "النَّجْم",
     "type": "makkah",
     "ayahs": 62,
     "start_page": 526
@@ -480,7 +480,7 @@
     "id": 54,
     "name": "Al-Qamar",
     "name_bn": "আল-ক্বামার",
-    "arabic": "القمر",
+    "arabic": "الْقَمَر",
     "type": "makkah",
     "ayahs": 55,
     "start_page": 528
@@ -489,7 +489,7 @@
     "id": 55,
     "name": "Ar-Rahman",
     "name_bn": "আর-রাহমান",
-    "arabic": "الرحمن",
+    "arabic": "الرَّحْمَٰن",
     "type": "madinah",
     "ayahs": 78,
     "start_page": 531
@@ -498,7 +498,7 @@
     "id": 56,
     "name": "Al-Waqi'ah",
     "name_bn": "আল-ওয়াকিয়াহ",
-    "arabic": "الواقعة",
+    "arabic": "الْوَاقِعَة",
     "type": "makkah",
     "ayahs": 96,
     "start_page": 534
@@ -507,7 +507,7 @@
     "id": 57,
     "name": "Al-Hadid",
     "name_bn": "আল-হাদীদ",
-    "arabic": "الحديد",
+    "arabic": "الْحَدِيد",
     "type": "madinah",
     "ayahs": 29,
     "start_page": 537
@@ -516,7 +516,7 @@
     "id": 58,
     "name": "Al-Mujadila",
     "name_bn": "আল-মুজাদালাহ",
-    "arabic": "المجادلة",
+    "arabic": "الْمُجَادِلَة",
     "type": "madinah",
     "ayahs": 22,
     "start_page": 542
@@ -525,7 +525,7 @@
     "id": 59,
     "name": "Al-Hashr",
     "name_bn": "আল-হাশর",
-    "arabic": "الحشر",
+    "arabic": "الْحَشْر",
     "type": "madinah",
     "ayahs": 24,
     "start_page": 545
@@ -534,7 +534,7 @@
     "id": 60,
     "name": "Al-Mumtahanah",
     "name_bn": "আল-মুমতাহানাহ",
-    "arabic": "الممتحنة",
+    "arabic": "الْمُمْتَحَنَة",
     "type": "madinah",
     "ayahs": 13,
     "start_page": 549
@@ -543,7 +543,7 @@
     "id": 61,
     "name": "As-Saf",
     "name_bn": "আস-সফ",
-    "arabic": "الصف",
+    "arabic": "الصَّفّ",
     "type": "madinah",
     "ayahs": 14,
     "start_page": 551
@@ -552,7 +552,7 @@
     "id": 62,
     "name": "Al-Jumu'ah",
     "name_bn": "আল-জুমুআহ",
-    "arabic": "الجمعة",
+    "arabic": "الْجُمُعَة",
     "type": "madinah",
     "ayahs": 11,
     "start_page": 553
@@ -561,7 +561,7 @@
     "id": 63,
     "name": "Al-Munafiqun",
     "name_bn": "আল-মুনাফিকুন",
-    "arabic": "المنافقون",
+    "arabic": "الْمُنَافِقُون",
     "type": "madinah",
     "ayahs": 11,
     "start_page": 554
@@ -570,7 +570,7 @@
     "id": 64,
     "name": "At-Taghabun",
     "name_bn": "আত-তাগাবুন",
-    "arabic": "التغابن",
+    "arabic": "التَّغَابُن",
     "type": "madinah",
     "ayahs": 18,
     "start_page": 556
@@ -579,7 +579,7 @@
     "id": 65,
     "name": "At-Talaq",
     "name_bn": "আত-তালাক",
-    "arabic": "الطلاق",
+    "arabic": "الطَّلَاق",
     "type": "madinah",
     "ayahs": 12,
     "start_page": 558
@@ -588,7 +588,7 @@
     "id": 66,
     "name": "At-Tahrim",
     "name_bn": "আত-তাহরীম",
-    "arabic": "التحريم",
+    "arabic": "التَّحْرِيم",
     "type": "madinah",
     "ayahs": 12,
     "start_page": 560
@@ -597,7 +597,7 @@
     "id": 67,
     "name": "Al-Mulk",
     "name_bn": "আল-মুলক",
-    "arabic": "الملك",
+    "arabic": "الْمُلْك",
     "type": "makkah",
     "ayahs": 30,
     "start_page": 562
@@ -606,7 +606,7 @@
     "id": 68,
     "name": "Al-Qalam",
     "name_bn": "আল-কলম",
-    "arabic": "القلم",
+    "arabic": "الْقَلَم",
     "type": "makkah",
     "ayahs": 52,
     "start_page": 564
@@ -615,7 +615,7 @@
     "id": 69,
     "name": "Al-Haqqah",
     "name_bn": "আল-হাক্কাহ",
-    "arabic": "الحاقة",
+    "arabic": "الْحَاقَّة",
     "type": "makkah",
     "ayahs": 52,
     "start_page": 567
@@ -624,7 +624,7 @@
     "id": 70,
     "name": "Al-Ma'arij",
     "name_bn": "আল-মাআরিজ",
-    "arabic": "المعارج",
+    "arabic": "الْمَعَارِج",
     "type": "makkah",
     "ayahs": 44,
     "start_page": 569
@@ -633,7 +633,7 @@
     "id": 71,
     "name": "Nuh",
     "name_bn": "নূহ",
-    "arabic": "نوح",
+    "arabic": "نُوح",
     "type": "makkah",
     "ayahs": 28,
     "start_page": 571
@@ -642,7 +642,7 @@
     "id": 72,
     "name": "Al-Jinn",
     "name_bn": "আল-জিন",
-    "arabic": "الجن",
+    "arabic": "الْجِنّ",
     "type": "makkah",
     "ayahs": 28,
     "start_page": 573
@@ -651,7 +651,7 @@
     "id": 73,
     "name": "Al-Muzzammil",
     "name_bn": "আল-মুযযাম্মিল",
-    "arabic": "المزمل",
+    "arabic": "الْمُزَّمِّل",
     "type": "makkah",
     "ayahs": 20,
     "start_page": 576
@@ -660,7 +660,7 @@
     "id": 74,
     "name": "Al-Muddaththir",
     "name_bn": "আল-মুদ্দাসসির",
-    "arabic": "المدثر",
+    "arabic": "الْمُدَّثِّر",
     "type": "makkah",
     "ayahs": 56,
     "start_page": 578
@@ -669,7 +669,7 @@
     "id": 75,
     "name": "Al-Qiyamah",
     "name_bn": "আল-কিয়ামাহ",
-    "arabic": "القيامة",
+    "arabic": "الْقِيَامَة",
     "type": "makkah",
     "ayahs": 40,
     "start_page": 580
@@ -678,7 +678,7 @@
     "id": 76,
     "name": "Al-Insan",
     "name_bn": "আল-ইনসান",
-    "arabic": "الانسان",
+    "arabic": "الْإِنْسَان",
     "type": "madinah",
     "ayahs": 31,
     "start_page": 582
@@ -687,7 +687,7 @@
     "id": 77,
     "name": "Al-Mursalat",
     "name_bn": "আল-মুরসালাত",
-    "arabic": "المرسلات",
+    "arabic": "الْمُرْسَلَات",
     "type": "makkah",
     "ayahs": 50,
     "start_page": 584
@@ -696,7 +696,7 @@
     "id": 78,
     "name": "An-Naba",
     "name_bn": "আন-নাবা",
-    "arabic": "النبإ",
+    "arabic": "النَّبَأ",
     "type": "makkah",
     "ayahs": 40,
     "start_page": 586
@@ -705,7 +705,7 @@
     "id": 79,
     "name": "An-Nazi'at",
     "name_bn": "আন-নাযিয়াত",
-    "arabic": "النازعات",
+    "arabic": "النَّازِعَات",
     "type": "makkah",
     "ayahs": 46,
     "start_page": 587
@@ -714,7 +714,7 @@
     "id": 80,
     "name": "'Abasa",
     "name_bn": "আবাসা",
-    "arabic": "عبس",
+    "arabic": "عَبَسَ",
     "type": "makkah",
     "ayahs": 42,
     "start_page": 589
@@ -723,7 +723,7 @@
     "id": 81,
     "name": "At-Takwir",
     "name_bn": "আত-তাকভীর",
-    "arabic": "التكوير",
+    "arabic": "التَّكْوِير",
     "type": "makkah",
     "ayahs": 29,
     "start_page": 590
@@ -732,7 +732,7 @@
     "id": 82,
     "name": "Al-Infitar",
     "name_bn": "আল-ইনফিতার",
-    "arabic": "الإنفطار",
+    "arabic": "الْإِنْفِطَار",
     "type": "makkah",
     "ayahs": 19,
     "start_page": 591
@@ -741,7 +741,7 @@
     "id": 83,
     "name": "Al-Mutaffifin",
     "name_bn": "আল-মুততাফফিফীন",
-    "arabic": "المطففين",
+    "arabic": "الْمُطَفِّفِين",
     "type": "makkah",
     "ayahs": 36,
     "start_page": 592
@@ -750,7 +750,7 @@
     "id": 84,
     "name": "Al-Inshiqaq",
     "name_bn": "আল-ইনশিকাক",
-    "arabic": "الإنشقاق",
+    "arabic": "الْإِنْشِقَاق",
     "type": "makkah",
     "ayahs": 25,
     "start_page": 594
@@ -759,7 +759,7 @@
     "id": 85,
     "name": "Al-Buruj",
     "name_bn": "আল-বুরূজ",
-    "arabic": "البروج",
+    "arabic": "الْبُرُوج",
     "type": "makkah",
     "ayahs": 22,
     "start_page": 595
@@ -768,7 +768,7 @@
     "id": 86,
     "name": "At-Tariq",
     "name_bn": "আত-তারিক",
-    "arabic": "الطارق",
+    "arabic": "الطَّارِق",
     "type": "makkah",
     "ayahs": 17,
     "start_page": 596
@@ -777,7 +777,7 @@
     "id": 87,
     "name": "Al-A'la",
     "name_bn": "আল-আ'লা",
-    "arabic": "الأعلى",
+    "arabic": "الْأَعْلَىٰ",
     "type": "makkah",
     "ayahs": 19,
     "start_page": 597
@@ -786,7 +786,7 @@
     "id": 88,
     "name": "Al-Ghashiyah",
     "name_bn": "আল-গাশিয়াহ",
-    "arabic": "الغاشية",
+    "arabic": "الْغَاشِيَة",
     "type": "makkah",
     "ayahs": 26,
     "start_page": 597
@@ -795,7 +795,7 @@
     "id": 89,
     "name": "Al-Fajr",
     "name_bn": "আল-ফজর",
-    "arabic": "الفجر",
+    "arabic": "الْفَجْر",
     "type": "makkah",
     "ayahs": 30,
     "start_page": 598
@@ -804,7 +804,7 @@
     "id": 90,
     "name": "Al-Balad",
     "name_bn": "আল-বালাদ",
-    "arabic": "البلد",
+    "arabic": "الْبَلَد",
     "type": "makkah",
     "ayahs": 20,
     "start_page": 600
@@ -813,7 +813,7 @@
     "id": 91,
     "name": "Ash-Shams",
     "name_bn": "আশ-শামস",
-    "arabic": "الشمس",
+    "arabic": "الشَّمْس",
     "type": "makkah",
     "ayahs": 15,
     "start_page": 600
@@ -822,7 +822,7 @@
     "id": 92,
     "name": "Al-Layl",
     "name_bn": "আল-লাইল",
-    "arabic": "الليل",
+    "arabic": "اللَّيْل",
     "type": "makkah",
     "ayahs": 21,
     "start_page": 601
@@ -831,7 +831,7 @@
     "id": 93,
     "name": "Ad-Duhaa",
     "name_bn": "আদ-দুহা",
-    "arabic": "الضحى",
+    "arabic": "الضُّحَىٰ",
     "type": "makkah",
     "ayahs": 11,
     "start_page": 602
@@ -840,7 +840,7 @@
     "id": 94,
     "name": "Ash-Sharh",
     "name_bn": "আশ-শারহ",
-    "arabic": "الشرح",
+    "arabic": "الشَّرْح",
     "type": "makkah",
     "ayahs": 8,
     "start_page": 602
@@ -849,7 +849,7 @@
     "id": 95,
     "name": "At-Tin",
     "name_bn": "আত-তীন",
-    "arabic": "التين",
+    "arabic": "التِّين",
     "type": "makkah",
     "ayahs": 8,
     "start_page": 603
@@ -858,7 +858,7 @@
     "id": 96,
     "name": "Al-'Alaq",
     "name_bn": "আল-আলাক",
-    "arabic": "العلق",
+    "arabic": "الْعَلَق",
     "type": "makkah",
     "ayahs": 19,
     "start_page": 603
@@ -867,7 +867,7 @@
     "id": 97,
     "name": "Al-Qadr",
     "name_bn": "আল-কদর",
-    "arabic": "القدر",
+    "arabic": "الْقَدْر",
     "type": "makkah",
     "ayahs": 5,
     "start_page": 604
@@ -876,7 +876,7 @@
     "id": 98,
     "name": "Al-Bayyinah",
     "name_bn": "আল-বাইয়্যিনাহ",
-    "arabic": "البينة",
+    "arabic": "الْبَيِّنَة",
     "type": "madinah",
     "ayahs": 8,
     "start_page": 604
@@ -885,7 +885,7 @@
     "id": 99,
     "name": "Az-Zalzalah",
     "name_bn": "আয-যিলযাল",
-    "arabic": "الزلزلة",
+    "arabic": "الزَّلْزَلَة",
     "type": "madinah",
     "ayahs": 8,
     "start_page": 605
@@ -894,7 +894,7 @@
     "id": 100,
     "name": "Al-'Adiyat",
     "name_bn": "আল-আদিয়াত",
-    "arabic": "العاديات",
+    "arabic": "الْعَادِيَات",
     "type": "makkah",
     "ayahs": 11,
     "start_page": 605
@@ -903,7 +903,7 @@
     "id": 101,
     "name": "Al-Qari'ah",
     "name_bn": "আল-কারিয়াহ",
-    "arabic": "القارعة",
+    "arabic": "الْقَارِعَة",
     "type": "makkah",
     "ayahs": 11,
     "start_page": 606
@@ -912,7 +912,7 @@
     "id": 102,
     "name": "At-Takathur",
     "name_bn": "আত-তাকাসুর",
-    "arabic": "التكاثر",
+    "arabic": "التَّكَاثُر",
     "type": "makkah",
     "ayahs": 8,
     "start_page": 606
@@ -921,7 +921,7 @@
     "id": 103,
     "name": "Al-'Asr",
     "name_bn": "আল-আসর",
-    "arabic": "العصر",
+    "arabic": "الْعَصْر",
     "type": "makkah",
     "ayahs": 3,
     "start_page": 607
@@ -930,7 +930,7 @@
     "id": 104,
     "name": "Al-Humazah",
     "name_bn": "আল-হুমাযাহ",
-    "arabic": "الهمزة",
+    "arabic": "الْهُمَزَة",
     "type": "makkah",
     "ayahs": 9,
     "start_page": 607
@@ -939,7 +939,7 @@
     "id": 105,
     "name": "Al-Fil",
     "name_bn": "আল-ফীল",
-    "arabic": "الفيل",
+    "arabic": "الْفِيل",
     "type": "makkah",
     "ayahs": 5,
     "start_page": 607
@@ -948,7 +948,7 @@
     "id": 106,
     "name": "Quraysh",
     "name_bn": "কুরাইশ",
-    "arabic": "قريش",
+    "arabic": "قُرَيْش",
     "type": "makkah",
     "ayahs": 4,
     "start_page": 608
@@ -957,7 +957,7 @@
     "id": 107,
     "name": "Al-Ma'un",
     "name_bn": "আল-মাউন",
-    "arabic": "الماعون",
+    "arabic": "الْمَاعُون",
     "type": "makkah",
     "ayahs": 7,
     "start_page": 608
@@ -966,7 +966,7 @@
     "id": 108,
     "name": "Al-Kawthar",
     "name_bn": "আল-কাউসার",
-    "arabic": "الكوثر",
+    "arabic": "الْكَوْثَر",
     "type": "makkah",
     "ayahs": 3,
     "start_page": 608
@@ -975,7 +975,7 @@
     "id": 109,
     "name": "Al-Kafirun",
     "name_bn": "আল-কাফিরুন",
-    "arabic": "الكافرون",
+    "arabic": "الْكَافِرُون",
     "type": "makkah",
     "ayahs": 6,
     "start_page": 608
@@ -984,7 +984,7 @@
     "id": 110,
     "name": "An-Nasr",
     "name_bn": "আন-নাসর",
-    "arabic": "النصر",
+    "arabic": "النَّصْر",
     "type": "madinah",
     "ayahs": 3,
     "start_page": 609
@@ -993,7 +993,7 @@
     "id": 111,
     "name": "Al-Masad",
     "name_bn": "আল-মাসাদ",
-    "arabic": "المسد",
+    "arabic": "الْمَسَد",
     "type": "makkah",
     "ayahs": 5,
     "start_page": 609
@@ -1002,7 +1002,7 @@
     "id": 112,
     "name": "Al-Ikhlas",
     "name_bn": "আল-ইখলাস",
-    "arabic": "الإخلاص",
+    "arabic": "الْإِخْلَاص",
     "type": "makkah",
     "ayahs": 4,
     "start_page": 609
@@ -1011,7 +1011,7 @@
     "id": 113,
     "name": "Al-Falaq",
     "name_bn": "আল-ফালাক",
-    "arabic": "الفلق",
+    "arabic": "الْفَلَق",
     "type": "makkah",
     "ayahs": 5,
     "start_page": 610
@@ -1020,7 +1020,7 @@
     "id": 114,
     "name": "An-Nas",
     "name_bn": "আন-নাস",
-    "arabic": "الناس",
+    "arabic": "النَّاس",
     "type": "makkah",
     "ayahs": 6,
     "start_page": 610

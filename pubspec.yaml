@@ -60,14 +60,17 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/
     - assets/data/
-    - assets/images/quran_pages/
+    - assets/quran/
   fonts:
     - family: Uthmani
       fonts:
         - asset: assets/fonts/hafs-smart.ttf
           weight: 400
+    - family: BanglaFont
+      fonts:
+        - asset: assets/fonts/SolaimanLipi.ttf
+
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -333,11 +333,14 @@ class _BookmarkScreenState extends ConsumerState<BookmarkScreen> {
                     itemBuilder: (context, index) {
                       final bookmark = filteredBookmarks[index];
 
-                      // Format the page number text dynamically based on language
+                      // Format the page number text dynamically based on language.
+                      // bookmark.page is the file number (page_N.webp); the
+                      // cover page isn't in the file set, so the page shown
+                      // to the user is one higher.
                       final pageWord = isBangla ? 'পৃষ্ঠা' : 'Page';
                       final pageNumStr = isBangla
-                          ? AppTexts.toBanglaNumber(bookmark.page)
-                          : bookmark.page.toString();
+                          ? AppTexts.toBanglaNumber(bookmark.page + 1)
+                          : (bookmark.page + 1).toString();
 
                       return ListTile(
                         leading: const Icon(

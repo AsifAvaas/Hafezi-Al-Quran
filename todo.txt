@@ -1,0 +1,5 @@
+1. Bangla font
+2. App logo
+3. Arabic font (done)
+4. Last read issue (done) 
+5. Surah search (done)
