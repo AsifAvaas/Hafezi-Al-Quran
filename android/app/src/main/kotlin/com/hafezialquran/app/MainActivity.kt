@@ -1,4 +1,4 @@
-package com.example.hafezi_al_quran
+package com.hafezialquran.app
 
 import io.flutter.embedding.android.FlutterActivity
 

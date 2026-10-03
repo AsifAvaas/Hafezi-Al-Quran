@@ -41,13 +41,24 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
             ? AppBar(
                 backgroundColor: Colors.transparent,
                 elevation: 0,
-                title: Text(
-                  AppTexts.get('appTitle', isBangla),
-                  style: const TextStyle(
-                    color: Colors.black87,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1.2,
-                  ),
+                title: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image.asset(
+                      'assets/icon/Quran_App_Icon.png',
+                      width: 28,
+                      height: 28,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      AppTexts.get('appTitle', isBangla),
+                      style: const TextStyle(
+                        color: Colors.black87,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 1.2,
+                      ),
+                    ),
+                  ],
                 ),
                 centerTitle: true,
                 bottom: TabBar(
