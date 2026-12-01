@@ -1,68 +1,207 @@
-# Hafezi Al Quran - Distraction-Free Quran App
+<div align="center">
 
-A clean, minimalist, offline-first Quran application built with Flutter. Designed to replicate the exact 15-line Madinah Mushaf layout using scalable text, eliminating the need for large high-definition image bundles.
+<img src="store_assets/play_store/feature_graphic_1024x500.png" alt="Hafezi Al Quran Banner" width="100%" />
 
-## Philosophy
+<br />
 
-The primary goal of this application is to provide a seamless, completely ad-free reading experience. There are no distracting UI elements, no required internet connections, and no paywalls. Just the Holy Quran in its purest digital form.
+# Hafezi Al Quran
 
-## Architecture & Tech Stack
+**Distraction-Free 15-Line Hafezi Mushaf & Hifz Companion**
 
-- **Framework:** Flutter (Mobile - iOS & Android)
-- **State Management:** Riverpod (`flutter_riverpod`)
-- **Local Storage:** `shared_preferences` (for bookmarks and last-read state)
-- **Data Source:** Local JSON dataset (line-by-line format mapped to the 604 pages of the Madinah Mushaf)
-- **Typography:** Official KFGQPC Uthmanic Script (Hafs)
+[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-165D31?style=flat-square&logo=android&logoColor=white)](https://www.asifakhuda.dev/quran)
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Riverpod](https://img.shields.io/badge/State-Riverpod%203-4CAF73?style=flat-square)](https://riverpod.dev)
+[![Offline](https://img.shields.io/badge/100%25-Offline%20%26%20Ad--Free-165D31?style=flat-square)](#privacy--permissions)
+[![Version](https://img.shields.io/badge/Version-1.0.0-D4AF37?style=flat-square)](../../releases)
 
-## Features (Version 1)
+[**Official Page**](https://www.asifakhuda.dev/quran) • [**Download APK**](../../releases/latest) • [**Privacy Policy**](https://www.asifakhuda.dev/quran/privacy) • [**Terms of Use**](legal/TERMS_OF_USE.md) • [**v1.1 Roadmap**](version%201%20update.md)
 
-The initial release focuses purely on the reading experience and UI minimalism.
+</div>
 
-- **Perfect 15-Line Layout:** Achieved using dynamic FittedBox scaling, ensuring each line matches the physical Mushaf exactly across all screen sizes.
-- **Offline First:** All text data and fonts are bundled directly in the app assets. No loading screens or internet connection required.
-- **Intuitive Indexing:** Navigate effortlessly via Surah (Chapter) or Juz (Para).
-- **Persistent Reading State:** Automatically saves the last page read so you can pick up exactly where you left off.
-- **Distraction-Free UI:** Hides system navigation and app bars while reading to maximize screen real estate.
+---
 
-## Roadmap (Version 2)
+## Overview
 
-Future updates will introduce deeper study tools while maintaining the minimalist ethos.
+**Hafezi Al Quran** is a minimalist, 100% offline Quran reader built with Flutter that faithfully reproduces the traditional **15-line Hafezi Mushaf** across all **611 pages**. Designed specifically for uninterrupted daily recitation (*tilawat*) and Hifz revision (*muraja'ah* / *daur*), it ships with zero advertisements, zero tracking, zero network permissions, and full **English** & **বাংলা (Bangla)** interface support.
 
-- **Translations:** English and Bengali translations integrated seamlessly.
-- **Audio Recitation:** Offline and streaming options for top reciters.
-- **Word-by-Word Analysis:** Tap a word to see its translation and grammar rules.
-- **Hadith Library:** Access to verified Hadith collections for cross-referencing.
-- **Dark Mode:** True OLED black backgrounds with highly readable `#EAEAEA` text.
+---
+
+## App Preview
+
+### Reading & Bilingual Experience
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="assets/images/8.png" alt="Home Screen in English" width="210" /><br />
+      <sub><b>Home (English)</b><br />Last Read & Surah Index</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/images/1.png" alt="Home Screen in Bangla" width="210" /><br />
+      <sub><b>Home (বাংলা)</b><br />Full Bangla UI & Numerals</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/images/5.png" alt="Mushaf Reader Light Mode" width="210" /><br />
+      <sub><b>15-Line Mushaf (Light)</b><br />Surah, Para & Page Header</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/images/6.png" alt="Mushaf Reader Dark Mode" width="210" /><br />
+      <sub><b>Night Mushaf (Dark Mode)</b><br />Warm Parchment Calligraphy</sub>
+    </td>
+  </tr>
+</table>
+</div>
+
+### Search, Bookmarks & Quick Settings
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/images/4.png" alt="Fuzzy Surah and Para Search" width="220" /><br />
+      <sub><b>Fuzzy Search</b><br />Surah, Para & Page Jump (2–612)</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/images/7.png" alt="Saved Bookmarks Screen" width="220" /><br />
+      <sub><b>Named Bookmarks</b><br />Search, Edit & Quick Jump</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/images/2.png" alt="Quick Settings Bottom Sheet" width="220" /><br />
+      <sub><b>Quick Settings</b><br />Theme, Language & Screen Awake</sub>
+    </td>
+  </tr>
+</table>
+</div>
+
+---
+
+## Key Features
+
+| Feature | Description |
+| :--- | :--- |
+| **Authentic 15-Line Mushaf** | All 611 high-clarity WebP Mushaf pages bundled offline (`assets/quran/page_1.webp` – `page_611.webp`), preserving exact printed line breaks and page endings relied upon by Huffaz. |
+| **Continuous Multi-Page Zoom** | Pinch or double-tap to zoom up to `3.0x` while scrolling smoothly up and down across page boundaries with native momentum inertia and 2D horizontal panning. |
+| **Immersive Full-Screen Mode** | Single-tap anywhere on a page (or scroll downward) to smoothly hide both the top bar and the right-edge fast-scroll page slider for distraction-free reading. |
+| **Warm Night Reading (Dark Mode)** | Custom color-matrix night filter renders warm parchment calligraphy (`#EDE6D6`) over a deep charcoal surface (`#121614`) to eliminate harsh glare in low light. |
+| **Keep Screen Awake** | Built-in wakelock (`ON` by default while reading) prevents the phone display from dimming or locking mid-recitation. |
+| **Fuzzy Surah & Para Search** | Typo- and transliteration-tolerant search across all **114 Surahs** and **30 Paras** in English, বাংলা, and Arabic (e.g., `yaseen`, `bakara`, `sayakul`, `para 30`), plus instant page jump (`2–612`). |
+| **Bilingual UI (`EN` / `বাংলা`)** | Instant switching between English and Bangla across headers, Surah/Para lists, bookmarks, dialogs, dates, and numerals (`SolaimanLipi` + `Uthmani` fonts). |
+| **Auto-Resume & Bookmarks** | Automatically flushes your exact last-read page on back navigation or app backgrounding, alongside unlimited named bookmarks with search, rename, and delete. |
+
+---
+
+## Brand Palette
+
+| Role | Light Mode | Dark Mode |
+| :--- | :--- | :--- |
+| **App & Mushaf Background** | `#FAF8F5` `rgb(250, 248, 245)` | `#121614` `rgb(18, 22, 20)` |
+| **Elevated Surface / Sheet** | `#EBE4D8` / `#FFFFFF` | `#1B211E` `rgb(27, 33, 30)` |
+| **Primary Accent** | `#165D31` *(Deep Emerald)* | `#4CAF73` *(Sage Emerald)* |
+| **Mushaf Calligraphy Ink** | `#000000` *(Crisp Black)* | `#EDE6D6` *(Warm Parchment)* |
+
+---
+
+## Tech Stack & Project Structure
+
+- **Framework:** Flutter (Dart SDK `^3.11.1`)
+- **State Management:** Riverpod 3 (`flutter_riverpod` `Notifier` & `FutureProvider`)
+- **Persistence:** `shared_preferences` (local on-device JSON & preference storage)
+- **Device Utilities:** `wakelock_plus` (reading screen awake), `share_plus` (native OS share sheet)
+- **Icons & Splash:** Adaptive, Round, and Android 13+ Material You `<monochrome>` icons + Light/Dark native splash screens
+
+```text
+hafezi_al_quran/
+├── lib/
+│   ├── main.dart                                       # App entry point, Light/Dark ThemeData
+│   └── features/
+│       ├── index/
+│       │   ├── presentation/index_screen.dart          # Home screen: Last Read card, Surah & Para tabs
+│       │   └── providers/metadata_provider.dart        # Surah & Para JSON models + providers
+│       └── quran_reader/
+│           ├── presentation/
+│           │   ├── reading_screen.dart                 # Multi-page zoom/scroll reader, slider & top bar
+│           │   ├── search_dialog.dart                  # Fuzzy Surah, Para & Page search dialog
+│           │   ├── bookmark_screen.dart                # Bookmark list, fuzzy filter, edit/delete
+│           │   ├── quick_settings_sheet.dart           # Theme, Language, Wakelock, Share & Legal sheet
+│           │   └── custom_bottom_nav.dart              # Centered 3-tab bottom navigation bar
+│           ├── providers/
+│           │   ├── last_read_provider.dart             # Ordered FIFO persistence for Last Read page
+│           │   ├── bookmark_provider.dart              # Bookmark CRUD in SharedPreferences
+│           │   ├── language_provider.dart              # English / বাংলা state
+│           │   ├── theme_provider.dart                 # Light / Dark state, AppPalette & Mushaf filter
+│           │   └── wakelock_provider.dart              # Keep Screen Awake preference
+│           ├── utils/fuzzy_search.dart                 # Phonetic + Damerau-Levenshtein search scorer
+│           └── translations.dart                       # Bilingual UI dictionary & Bangla numeral helper
+├── assets/
+│   ├── data/                                           # metadata.json (114 Surahs) & para_metadata.json (30 Paras)
+│   ├── fonts/                                          # hafs-smart.ttf (Uthmani) & SolaimanLipi.ttf (Bangla)
+│   ├── icon/                                           # Light & Dark app emblems
+│   ├── images/                                         # App screenshots for documentation
+│   └── quran/                                          # 611 high-resolution WebP Mushaf pages
+├── legal/                                              # Bundled PRIVACY_POLICY.md & TERMS_OF_USE.md
+├── store_assets/                                       # Play Store graphics, transparent logos & favicons
+└── version 1 update.md                                 # Planned roadmap for v1.1
+```
+
+---
 
 ## Getting Started
 
 ### Prerequisites
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (Dart `^3.11.1`)
+- Android Studio / Android SDK (or Xcode on macOS for iOS builds)
 
-- Flutter SDK (latest stable release)
-- VS Code with Flutter & Dart extensions
-- Android Emulator (Pixel 7/8 recommended) or iOS Simulator
-
-### Installation
-
-1. Clone the repository: `git clone <repository-url>`
-2. Install dependencies: `flutter pub get`
-3. Ensure the official KFGQPC font (`hafs-smart.ttf`) is located in `assets/fonts/` and registered in `pubspec.yaml`.
-4. Ensure the `pages.json` dataset is located in `assets/data/`.
-5. Run the application: `flutter run`
-
-## Project Structure (Feature-First)
-
-The app utilizes a feature-driven architecture for maintainability and clean separation of business logic via Riverpod.
-
-```
-lib/
-|-- core/      # App-wide constants, themes, and utilities
-|-- data/      # JSON parsing, local storage repositories
-|-- features/
-|   |-- index/     # Surah and Juz navigation UI and state
-|   |-- reading/   # Core 15-line PageView and typography logic
-|   |-- settings/  # Bookmarks, themes, and user preferences
-|-- main.dart  # Application entry point and Riverpod ProviderScope
+### Run Locally
+```bash
+git clone https://github.com/asifakhuda/hafezi_al_quran.git
+cd hafezi_al_quran
+flutter pub get
+flutter run
 ```
 
-Built with focus and sincerity.
+### Run Tests & Static Analysis
+```bash
+flutter analyze lib test
+flutter test
+```
+
+### Build Release Artifacts
+```bash
+# Signed Android APK (for direct installation / GitHub Releases)
+flutter build apk --release
+
+# Signed Android App Bundle (for Google Play Console)
+flutter build appbundle --release
+```
+
+---
+
+## Privacy & Permissions
+
+**Hafezi Al Quran** collects **zero personal data**:
+- **No Internet Permission** — The app cannot transmit anything off your device.
+- **No Analytics, Crash Trackers, or Ads** — Zero third-party tracking SDKs.
+- **100% Local Storage** — Your last-read page, bookmarks, language, theme, and screen-awake toggle live strictly in Android/iOS local app storage and are removed if you uninstall the app.
+
+Read the full [Privacy Policy](legal/PRIVACY_POLICY.md) and [Terms of Use](legal/TERMS_OF_USE.md).
+
+---
+
+## Roadmap (`v1.1`)
+
+Planned enhancements documented in [version 1 update.md](version%201%20update.md):
+- Horizontal RTL **Page-Flip** reading mode alongside continuous vertical scroll
+- **Sepia** warm-paper daytime theme
+- Offline **Khatam & Daily Hifz (*Daur*)** progress tracker
+- Strictly opt-in local reminders (Daily Wird, Friday *Surah Al-Kahf*, Nightly *Surah Al-Mulk*)
+- **Sajdah & Manzil** quick-jump index and bookmark categories + JSON backup
+
+---
+
+<div align="center">
+
+Built with focus and sincerity by [**Asif A Khuda**](https://www.asifakhuda.dev)  
+[**asifakhuda.dev/quran**](https://www.asifakhuda.dev/quran)
+
+</div>

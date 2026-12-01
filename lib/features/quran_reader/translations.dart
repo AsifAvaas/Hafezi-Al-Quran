@@ -14,7 +14,7 @@ class AppTexts {
   // A dictionary for all your static UI text
   static const Map<String, Map<bool, String>> strings = {
     // Top Bar & Tabs
-    'appTitle': {false: 'Hafezi Al-Quran', true: 'হাফেজী আল-কুরআন'},
+    'appTitle': {false: 'Hafezi Al Quran', true: 'হাফেজী আল কুরআন'},
     'tabSurah': {false: 'SURAH', true: 'সূরা'},
     'tabPara': {false: 'PARA', true: 'পারা'},
 
@@ -23,10 +23,30 @@ class AppTexts {
     'startReading': {false: 'Start Reading', true: 'পড়া শুরু করুন'},
     'page': {false: 'Page', true: 'পৃষ্ঠা'},
 
-    // Bottom Nav
+    // Bottom Nav & Settings
     'navHome': {false: 'Home', true: 'হোম'},
     'navSearch': {false: 'Search', true: 'অনুসন্ধান'},
     'navBookmarks': {false: 'Bookmarks', true: 'বুকমার্ক'},
+    'settings': {false: 'Settings', true: 'সেটিংস'},
+    'themeLabel': {false: 'Theme', true: 'থিম'},
+    'languageLabel': {false: 'Language', true: 'ভাষা'},
+    'keepAwakeLabel': {
+      false: 'Keep Screen Awake',
+      true: 'স্ক্রিন সচল রাখুন',
+    },
+    'on': {false: 'On', true: 'চালু'},
+    'off': {false: 'Off', true: 'বন্ধ'},
+    'shareApp': {false: 'Share App', true: 'অ্যাপ শেয়ার করুন'},
+    'privacyPolicy': {false: 'Privacy Policy', true: 'গোপনীয়তা নীতি'},
+    'termsOfUse': {false: 'Terms of Use', true: 'ব্যবহারের শর্তাবলী'},
+    'aboutApp': {false: 'About', true: 'অ্যাপ সম্পর্কে'},
+    'paraWord': {false: 'Para', true: 'পারা'},
+    'navDark': {false: 'Dark', true: 'ডার্ক'},
+    'navLight': {false: 'Light', true: 'লাইট'},
+    'filterSurahPara': {
+      false: 'Filter Surah or Para...',
+      true: 'সূরা বা পারা খুঁজুন...',
+    },
 
     // Search Dialog
     'goToPage': {false: 'Go to Page', true: 'পৃষ্ঠায় যান'},

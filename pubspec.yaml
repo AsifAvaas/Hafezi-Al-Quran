@@ -36,6 +36,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_riverpod: ^3.3.1
   shared_preferences: ^2.5.5
+  wakelock_plus: ^1.7.0
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:
@@ -47,6 +49,28 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/Quran_App_Icon_Light.png"
+  adaptive_icon_background: "#FAF8F5"
+  adaptive_icon_foreground: "assets/icon/Quran_App_Icon_Light.png"
+  adaptive_icon_foreground_inset: 16
+  min_sdk_android: 21
+
+flutter_native_splash:
+  color: "#FAF8F5"
+  image: "assets/icon/Quran_App_Icon_Light.png"
+  color_dark: "#121614"
+  image_dark: "assets/icon/Quran_App_Icon_Dark.png"
+  android_12:
+    image: "assets/icon/Quran_App_Icon_Light.png"
+    color: "#FAF8F5"
+    image_dark: "assets/icon/Quran_App_Icon_Dark.png"
+    color_dark: "#121614"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -60,14 +84,19 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/
     - assets/data/
-    - assets/images/quran_pages/
+    - assets/quran/
+    - assets/icon/
+    - legal/
   fonts:
     - family: Uthmani
       fonts:
         - asset: assets/fonts/hafs-smart.ttf
           weight: 400
+    - family: BanglaFont
+      fonts:
+        - asset: assets/fonts/SolaimanLipi.ttf
+
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
