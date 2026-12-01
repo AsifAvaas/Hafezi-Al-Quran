@@ -21,8 +21,8 @@ class QuickSettingsSheet extends ConsumerWidget {
 
   void _shareApp(bool isBangla) {
     final text = isBangla
-        ? 'হাফেজী আল কুরআন — অফলাইন, বিজ্ঞাপনমুক্ত ১৫ লাইনের হাফেজী কুরআন অ্যাপ।'
-        : 'Hafezi Al Quran — A clean, 100% offline, ad-free 15-line Hafezi Mushaf app.';
+        ? 'হাফেজী আল কুরআন — অফলাইন, বিজ্ঞাপনমুক্ত ১৫ লাইনের হাফেজী কুরআন অ্যাপ:\nhttps://www.asifakhuda.dev/quran'
+        : 'Hafezi Al Quran — A clean, 100% offline, ad-free 15-line Hafezi Mushaf app:\nhttps://www.asifakhuda.dev/quran';
     SharePlus.instance.share(ShareParams(text: text));
   }
 

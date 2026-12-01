@@ -28,36 +28,42 @@ class CustomBottomNav extends StatelessWidget {
         border: Border(top: BorderSide(color: palette.border, width: 1)),
       ),
       child: SafeArea(
+        top: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              // Home Tab
-              _NavBarItem(
-                icon: Icons.home_rounded,
-                label: AppTexts.get('navHome', isBangla),
-                isSelected: selectedIndex == 0,
-                palette: palette,
-                onTap: () => onTabSelected(0),
+              // Home Tab (exact 1/3 width)
+              Expanded(
+                child: _NavBarItem(
+                  icon: Icons.home_rounded,
+                  label: AppTexts.get('navHome', isBangla),
+                  isSelected: selectedIndex == 0,
+                  palette: palette,
+                  onTap: () => onTabSelected(0),
+                ),
               ),
 
-              // Search Action (Does not change tab)
-              _NavBarItem(
-                icon: Icons.search_rounded,
-                label: AppTexts.get('navSearch', isBangla),
-                isSelected: false,
-                palette: palette,
-                onTap: onSearchTapped,
+              // Search Action (exact center 1/3 width — sits at 50% of screen)
+              Expanded(
+                child: _NavBarItem(
+                  icon: Icons.search_rounded,
+                  label: AppTexts.get('navSearch', isBangla),
+                  isSelected: false,
+                  palette: palette,
+                  onTap: onSearchTapped,
+                ),
               ),
 
-              // Bookmarks Tab
-              _NavBarItem(
-                icon: Icons.bookmark_rounded,
-                label: AppTexts.get('navBookmarks', isBangla),
-                isSelected: selectedIndex == 1,
-                palette: palette,
-                onTap: () => onTabSelected(1),
+              // Bookmarks Tab (exact 1/3 width)
+              Expanded(
+                child: _NavBarItem(
+                  icon: Icons.bookmark_rounded,
+                  label: AppTexts.get('navBookmarks', isBangla),
+                  isSelected: selectedIndex == 1,
+                  palette: palette,
+                  onTap: () => onTabSelected(1),
+                ),
               ),
             ],
           ),
@@ -90,14 +96,18 @@ class _NavBarItem extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 6.0),
+        padding: const EdgeInsets.symmetric(vertical: 6.0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Icon(icon, color: color, size: 26),
             const SizedBox(height: 4),
             Text(
               label,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: color,
                 fontSize: 12,

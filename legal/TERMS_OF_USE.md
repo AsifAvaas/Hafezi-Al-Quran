@@ -1,6 +1,6 @@
-# Terms of Use — Hafezi Al-Quran
+# Terms of Use — Hafezi Al Quran
 
-**Last updated:** September 19, 2026
+**Last updated:** October 19, 2026
 
 By downloading or using Hafezi Al-Quran ("the app"), you agree to the following terms.
 
@@ -30,4 +30,4 @@ These terms may be updated from time to time. Continued use of the app after an 
 
 ## 7. Contact
 
-Questions about these terms can be directed to: **[your contact email here]**
+Questions about these terms can be directed to: **asif13.aak@gmail.com**

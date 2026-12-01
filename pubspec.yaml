@@ -55,17 +55,22 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/icon/Quran_App_Icon.png"
-  adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: "assets/icon/Quran_App_Icon.png"
+  image_path: "assets/icon/Quran_App_Icon_Light.png"
+  adaptive_icon_background: "#FAF8F5"
+  adaptive_icon_foreground: "assets/icon/Quran_App_Icon_Light.png"
+  adaptive_icon_foreground_inset: 16
   min_sdk_android: 21
 
 flutter_native_splash:
-  color: "#FFFFFF"
-  image: "assets/icon/Quran_App_Icon.png"
+  color: "#FAF8F5"
+  image: "assets/icon/Quran_App_Icon_Light.png"
+  color_dark: "#121614"
+  image_dark: "assets/icon/Quran_App_Icon_Dark.png"
   android_12:
-    image: "assets/icon/Quran_App_Icon.png"
-    color: "#FFFFFF"
+    image: "assets/icon/Quran_App_Icon_Light.png"
+    color: "#FAF8F5"
+    image_dark: "assets/icon/Quran_App_Icon_Dark.png"
+    color_dark: "#121614"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
