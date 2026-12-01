@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../index/providers/metadata_provider.dart';
 import '../providers/language_provider.dart';
+import '../providers/theme_provider.dart';
+import '../utils/fuzzy_search.dart';
 import 'reading_screen.dart';
 import '../translations.dart';
 
 class GlobalSearchDialog extends ConsumerStatefulWidget {
-  const GlobalSearchDialog({super.key});
+  final ValueChanged<int>? onFilePageSelected;
+
+  const GlobalSearchDialog({super.key, this.onFilePageSelected});
 
   @override
   ConsumerState<GlobalSearchDialog> createState() => _GlobalSearchDialogState();
@@ -14,82 +18,86 @@ class GlobalSearchDialog extends ConsumerStatefulWidget {
 
 class _GlobalSearchDialogState extends ConsumerState<GlobalSearchDialog> {
   final TextEditingController _searchController = TextEditingController();
-  List<dynamic> _suggestions = [];
+  String _query = '';
 
-  // Helper to convert Bengali digits (১২৩) to English digits (123) for math logic
-  String _toEnglishNumber(String input) {
-    const bangla = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-    const english = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-    String text = input;
-    for (int i = 0; i < 10; i++) {
-      text = text.replaceAll(bangla[i], english[i]);
-    }
-    return text;
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
-  void _onSearchChanged(String query, List<dynamic> allSurahs) {
-    if (query.trim().isEmpty) {
-      setState(() => _suggestions = []);
-      return;
-    }
-
-    String englishQuery = _toEnglishNumber(query);
-
-    // If it's a number, clear suggestions (user wants to go to a page)
-    if (int.tryParse(englishQuery) != null) {
-      setState(() => _suggestions = []);
-      return;
-    }
-
-    // Otherwise, it's text. Filter the Surahs by English OR Bengali name!
-    setState(() {
-      _suggestions = allSurahs.where((surah) {
-        final nameEn = surah.name.toLowerCase();
-        final nameBn = surah.nameBn;
-        final q = query.toLowerCase();
-        return nameEn.contains(q) || nameBn.contains(q);
-      }).toList();
-    });
-  }
-
-  void _submitNumericSearch() {
-    String englishQuery = _toEnglishNumber(_searchController.text);
-    int? page = int.tryParse(englishQuery);
-
-    if (page != null) {
-      // Displayed/typed page numbers run 2-612 (the cover page was left out
-      // of the asset files, so file page_1.webp is displayed as "page 2").
-      int validPage = page;
-      if (validPage < 2) validPage = 2;
-      if (validPage > 612) validPage = 612;
-
-      Navigator.pop(context); // Close Dialog
+  void _navigateToFilePage(int filePage) {
+    final clamped = filePage.clamp(1, 611);
+    Navigator.pop(context);
+    if (widget.onFilePageSelected != null) {
+      widget.onFilePageSelected!(clamped);
+    } else {
       Navigator.push(
         context,
         MaterialPageRoute(
-          // initialPage is 0-indexed against the file list: displayed page
-          // 2 (file page_1.webp) is index 0, so subtract 2.
-          builder: (context) => ReadingScreen(initialPage: validPage - 2),
+          builder: (context) => ReadingScreen(initialPage: clamped - 1),
         ),
       );
+    }
+  }
+
+  void _submitSearch(List<ScoredSearchItem> suggestions) {
+    final englishQuery = FuzzySearch.toEnglishDigits(_query.trim());
+    final int? page = int.tryParse(englishQuery);
+
+    if (page != null) {
+      // Displayed/typed page numbers run 2-612 (file page_1.webp is "page 2").
+      final int validPage = page.clamp(2, 612);
+      _navigateToFilePage(validPage - 1);
+      return;
+    }
+
+    if (suggestions.isNotEmpty) {
+      _navigateToFilePage(suggestions.first.startPage);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final isBangla = ref.watch(languageProvider);
+    final isDark = ref.watch(themeProvider);
+    final palette = AppPalette(isDark);
     final surahData = ref.watch(surahMetadataProvider);
+    final paraData = ref.watch(paraMetadataProvider);
+
+    final surahs = surahData.maybeWhen(
+      data: (s) => s,
+      orElse: () => const <Surah>[],
+    );
+    final paras = paraData.maybeWhen(
+      data: (p) => p,
+      orElse: () => const <Map<String, dynamic>>[],
+    );
+
+    final String trimmed = _query.trim();
+    final bool isPureNumber =
+        trimmed.isNotEmpty &&
+        int.tryParse(FuzzySearch.toEnglishDigits(trimmed)) != null;
+
+    // Keep the exact original Search Dialog behavior & UI:
+    // Pure numbers stay compact for page jump via Go/Enter; text queries show
+    // fuzzy-matched Surahs and Paras in the suggestion list below!
+    final List<ScoredSearchItem> suggestions = (trimmed.isEmpty || isPureNumber)
+        ? const []
+        : FuzzySearch.searchAll(query: trimmed, surahs: surahs, paras: paras);
 
     return AlertDialog(
-      backgroundColor: const Color(0xFFFAF8F5),
+      backgroundColor: palette.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       title: Text(
         isBangla ? 'অনুসন্ধান করুন' : 'Search',
-        style: const TextStyle(fontWeight: FontWeight.bold),
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          color: palette.textPrimary,
+        ),
       ),
       content: SizedBox(
         width: double.maxFinite,
-        // --- FIX: Wrapped the Column in a SingleChildScrollView ---
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -97,77 +105,80 @@ class _GlobalSearchDialogState extends ConsumerState<GlobalSearchDialog> {
               TextField(
                 controller: _searchController,
                 autofocus: true,
+                style: TextStyle(color: palette.textPrimary),
                 decoration: InputDecoration(
                   hintText: isBangla
-                      ? 'পৃষ্ঠা নম্বর বা সূরার নাম লিখুন...'
-                      : 'Enter page or Surah name...',
-                  hintStyle: const TextStyle(
-                    color: Colors.black38,
-                    fontSize: 14,
+                      ? 'পৃষ্ঠা নম্বর, সূরা বা পারার নাম লিখুন...'
+                      : 'Enter page, Surah or Para name...',
+                  hintStyle: TextStyle(color: palette.textMuted, fontSize: 14),
+                  enabledBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: palette.border),
                   ),
-                  focusedBorder: const UnderlineInputBorder(
-                    borderSide: BorderSide(color: Color(0xFF165d31)),
+                  focusedBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: palette.accent),
                   ),
                 ),
-                onChanged: (value) {
-                  // Safely extract the loaded list of Surahs to filter
-                  surahData.maybeWhen(
-                    data: (surahs) => _onSearchChanged(value, surahs),
-                    orElse: () {},
-                  );
-                },
-                onSubmitted: (_) => _submitNumericSearch(), // User hit 'Enter'
+                onChanged: (value) => setState(() => _query = value),
+                onSubmitted: (_) => _submitSearch(suggestions),
               ),
 
-              // --- DYNAMIC SUGGESTIONS LIST ---
-              if (_suggestions.isNotEmpty)
+              // --- DYNAMIC SUGGESTIONS LIST (Same original UI) ---
+              if (suggestions.isNotEmpty)
                 Container(
-                  constraints: const BoxConstraints(
-                    maxHeight: 250,
-                  ), // Prevent dialog from growing too tall
+                  constraints: const BoxConstraints(maxHeight: 250),
                   margin: const EdgeInsets.only(top: 12),
                   child: ListView.builder(
                     shrinkWrap: true,
-                    itemCount: _suggestions.length,
+                    itemCount: suggestions.length,
                     itemBuilder: (context, index) {
-                      final surah = _suggestions[index];
-                      final displayName = isBangla ? surah.nameBn : surah.name;
-                      final displayPage = isBangla
-                          ? AppTexts.toBanglaNumber(surah.startPage)
-                          : surah.startPage.toString();
+                      final item = suggestions[index];
+                      final int displayPageNum = item.startPage + 1;
+                      final String displayPage = isBangla
+                          ? AppTexts.toBanglaNumber(displayPageNum)
+                          : displayPageNum.toString();
+
+                      final String displayName;
+                      if (item.isPara) {
+                        final para = item.para!;
+                        final int paraId = para['id'] as int;
+                        final String paraIdStr = isBangla
+                            ? AppTexts.toBanglaNumber(paraId)
+                            : '$paraId';
+                        final String paraName = isBangla
+                            ? (para['name_bn'] as String)
+                            : (para['name'] as String);
+                        displayName = isBangla
+                            ? 'পারা $paraIdStr • $paraName'
+                            : 'Para $paraId • $paraName';
+                      } else {
+                        final surah = item.surah!;
+                        displayName = isBangla ? surah.nameBn : surah.name;
+                      }
 
                       return ListTile(
                         contentPadding: EdgeInsets.zero,
-                        leading: const Icon(
+                        leading: Icon(
                           Icons.menu_book,
-                          color: Color(0xFF165d31),
+                          color: palette.accent,
                           size: 20,
                         ),
                         title: Text(
                           displayName,
-                          style: const TextStyle(fontWeight: FontWeight.w600),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: palette.textPrimary,
+                          ),
                         ),
                         trailing: Text(
                           isBangla
                               ? 'পৃষ্ঠা $displayPage'
                               : 'Page $displayPage',
-                          style: const TextStyle(
-                            color: Colors.black54,
+                          style: TextStyle(
+                            color: palette.textSecondary,
                             fontSize: 12,
                           ),
                         ),
-                        onTap: () {
-                          // User clicked a Surah suggestion!
-                          Navigator.pop(context);
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => ReadingScreen(
-                                initialPage: surah.startPage - 1,
-                              ),
-                            ),
-                          );
-                        },
+                        onTap: () => _navigateToFilePage(item.startPage),
                       );
                     },
                   ),
@@ -181,15 +192,15 @@ class _GlobalSearchDialogState extends ConsumerState<GlobalSearchDialog> {
           onPressed: () => Navigator.pop(context),
           child: Text(
             isBangla ? 'বাতিল' : 'Cancel',
-            style: const TextStyle(color: Colors.black54),
+            style: TextStyle(color: palette.textSecondary),
           ),
         ),
         TextButton(
-          onPressed: _submitNumericSearch,
+          onPressed: () => _submitSearch(suggestions),
           child: Text(
             isBangla ? 'যান' : 'Go',
-            style: const TextStyle(
-              color: Color(0xFF165d31),
+            style: TextStyle(
+              color: palette.accent,
               fontWeight: FontWeight.bold,
             ),
           ),

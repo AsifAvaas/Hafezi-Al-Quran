@@ -1,28 +1,31 @@
 import 'package:flutter/material.dart';
+import '../providers/theme_provider.dart';
 import '../translations.dart';
 
 class CustomBottomNav extends StatelessWidget {
   final int selectedIndex;
   final Function(int) onTabSelected;
   final VoidCallback onSearchTapped;
-  final VoidCallback onLanguageTapped;
   final bool isBangla;
+  final bool isDark;
 
   const CustomBottomNav({
     super.key,
     required this.selectedIndex,
     required this.onTabSelected,
     required this.onSearchTapped,
-    required this.onLanguageTapped,
     required this.isBangla,
+    required this.isDark,
   });
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette(isDark);
+
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFFFAF8F5),
-        border: Border(top: BorderSide(color: Color(0xFFE5D9C8), width: 1)),
+      decoration: BoxDecoration(
+        color: palette.surface,
+        border: Border(top: BorderSide(color: palette.border, width: 1)),
       ),
       child: SafeArea(
         child: Padding(
@@ -35,6 +38,7 @@ class CustomBottomNav extends StatelessWidget {
                 icon: Icons.home_rounded,
                 label: AppTexts.get('navHome', isBangla),
                 isSelected: selectedIndex == 0,
+                palette: palette,
                 onTap: () => onTabSelected(0),
               ),
 
@@ -43,6 +47,7 @@ class CustomBottomNav extends StatelessWidget {
                 icon: Icons.search_rounded,
                 label: AppTexts.get('navSearch', isBangla),
                 isSelected: false,
+                palette: palette,
                 onTap: onSearchTapped,
               ),
 
@@ -51,15 +56,8 @@ class CustomBottomNav extends StatelessWidget {
                 icon: Icons.bookmark_rounded,
                 label: AppTexts.get('navBookmarks', isBangla),
                 isSelected: selectedIndex == 1,
+                palette: palette,
                 onTap: () => onTabSelected(1),
-              ),
-
-              // Language Toggle Action (Does not change tab)
-              _NavBarItem(
-                icon: Icons.language_rounded,
-                label: isBangla ? 'বাংলা' : 'EN',
-                isSelected: false,
-                onTap: onLanguageTapped,
               ),
             ],
           ),
@@ -73,25 +71,26 @@ class _NavBarItem extends StatelessWidget {
   final IconData icon;
   final String label;
   final bool isSelected;
+  final AppPalette palette;
   final VoidCallback onTap;
 
   const _NavBarItem({
     required this.icon,
     required this.label,
     required this.isSelected,
+    required this.palette,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    // final color = isSelected ? const Color(0xFF8B6914) : Colors.black45;
-    final color = isSelected ? const Color(0xFF165d31) : Colors.black45;
+    final color = isSelected ? palette.accent : palette.textSecondary;
 
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 6.0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

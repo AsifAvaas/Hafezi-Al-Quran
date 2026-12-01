@@ -1,6 +1,6 @@
-# Privacy Policy — Hafezi Al-Quran
+# Privacy Policy — Hafezi Al Quran
 
-**Last updated:** September 19, 2026
+**Last updated:** October 19, 2026
 
 Hafezi Al-Quran ("the app") is developed with your privacy as a core design principle. This policy explains, in full, what the app does and does not do with your information.
 
@@ -14,7 +14,7 @@ The app saves a small amount of data **only on your own device**, using Android'
 
 - Your last-read page, so the app can resume where you left off
 - Bookmarks you create (a name, page number, and date)
-- Your selected display language (English or Bengali)
+- Your selected display language (English or Bengali), theme (Light or Dark), and screen-awake preference
 
 None of this data ever leaves your device. It is not transmitted to us, to any third party, or to any server, because the app has no network functionality at all. Uninstalling the app permanently deletes this data.
 
@@ -47,4 +47,4 @@ If this policy ever changes — for example, if a future version of the app adds
 
 ## Contact
 
-Questions about this policy can be directed to: **[your contact email here]**
+Questions about this policy can be directed to: **asif13.aak@gmail.com**

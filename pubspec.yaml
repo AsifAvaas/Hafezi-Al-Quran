@@ -36,6 +36,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_riverpod: ^3.3.1
   shared_preferences: ^2.5.5
+  wakelock_plus: ^1.7.0
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:
@@ -80,6 +82,7 @@ flutter:
     - assets/data/
     - assets/quran/
     - assets/icon/
+    - legal/
   fonts:
     - family: Uthmani
       fonts:

@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="hafezi_al_quran"
+        android:label="Hafezi Al Quran"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

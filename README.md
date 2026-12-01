@@ -113,7 +113,7 @@ flutter build appbundle --release
 flutter build ios --release
 ```
 
-The Android application ID is currently `com.example.hafezi_al_quran` (see `android/app/build.gradle.kts`) — update this before any real release/store submission.
+The Android application ID is currently `ccom.hafezialquran.app ` (see `android/app/build.gradle.kts`) — update this before any real release/store submission.
 
 ### Running tests
 
