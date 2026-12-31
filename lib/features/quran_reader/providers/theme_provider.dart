@@ -1,23 +1,42 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemeNotifier extends Notifier<bool> {
+  static const _channel = MethodChannel('com.hafezialquran.app/theme');
+
   @override
   bool build() {
-    _loadTheme();
-    return false;
+    final systemIsDark =
+        WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+        Brightness.dark;
+    _loadTheme(systemIsDark);
+    return systemIsDark;
   }
 
-  Future<void> _loadTheme() async {
+  Future<void> _syncNativeSplashNightMode(bool isDark) async {
+    try {
+      await _channel.invokeMethod<void>('setNightMode', {'isDark': isDark});
+    } catch (_) {}
+  }
+
+  Future<void> _loadTheme(bool fallback) async {
     final prefs = await SharedPreferences.getInstance();
-    state = prefs.getBool('isDarkMode') ?? false;
+    final saved = prefs.getBool('isDarkMode');
+    if (saved != null) {
+      state = saved;
+      await _syncNativeSplashNightMode(saved);
+    } else {
+      state = fallback;
+    }
   }
 
   Future<void> toggleTheme() async {
     state = !state;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('isDarkMode', state);
+    await _syncNativeSplashNightMode(state);
   }
 }
 

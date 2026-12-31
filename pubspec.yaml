@@ -1,5 +1,5 @@
 name: hafezi_al_quran
-description: "A new Flutter project."
+description: "Distraction-free 15-line Hafezi Mushaf & Hifz companion built with Flutter — 100% offline, ad-free, Dark Mode, and bilingual English/Bangla UI."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
@@ -16,7 +16,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.0.2+3
 
 environment:
   sdk: ^3.11.1
@@ -55,22 +55,22 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/icon/Quran_App_Icon_Light.png"
-  adaptive_icon_background: "#FAF8F5"
-  adaptive_icon_foreground: "assets/icon/Quran_App_Icon_Light.png"
-  adaptive_icon_foreground_inset: 16
+  image_path: "assets/icon/app logo.png"
+  adaptive_icon_background: "#14372E"
+  adaptive_icon_foreground: "assets/icon/app logo.png"
+  adaptive_icon_foreground_inset: 19
   min_sdk_android: 21
 
 flutter_native_splash:
   color: "#FAF8F5"
   image: "assets/icon/Quran_App_Icon_Light.png"
-  color_dark: "#121614"
+  color_dark: "#141414"
   image_dark: "assets/icon/Quran_App_Icon_Dark.png"
   android_12:
     image: "assets/icon/Quran_App_Icon_Light.png"
     color: "#FAF8F5"
     image_dark: "assets/icon/Quran_App_Icon_Dark.png"
-    color_dark: "#121614"
+    color_dark: "#141414"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
