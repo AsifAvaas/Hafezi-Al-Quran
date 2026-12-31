@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 void main() async {
-  print('Updating local metadata.json with Hafezi 611-page format...');
+  stdout.writeln(
+    'Updating local metadata.json with Hafezi 611-page format...',
+  );
 
   // The exact starting pages for all 114 Surahs in the 15-line Indo-Pak (Hafezi) Mushaf
 
@@ -127,7 +129,7 @@ void main() async {
 
   // Check if the file actually exists before trying to read it
   if (!await file.exists()) {
-    print(
+    stderr.writeln(
       'Error: Could not find assets/data/metadata.json. Check your folder structure!',
     );
     return;
@@ -150,7 +152,7 @@ void main() async {
   final encoder = JsonEncoder.withIndent('  ');
   await file.writeAsString(encoder.convert(metadata));
 
-  print(
+  stdout.writeln(
     '✅ Successfully updated local assets/data/metadata.json with new start pages!',
   );
 }
